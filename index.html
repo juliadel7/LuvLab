@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>LuvLab - A Tiny Love Simulator</title>
+<title>LuvLab ❤️</title>
 
 <link rel="stylesheet" href="style.css">
 
@@ -16,26 +16,29 @@
 <body>
 
 
-<!-- SPLASH SCREEN -->
+<!-- START SCREEN -->
 
-<div class="splash" id="splash">
+<div id="start-screen">
 
-    <div class="logo-box">
+    <div class="start-card">
 
-        <div class="logo-heart">
+        <div class="heart-logo">
             ❤️
         </div>
 
-        <h1>LuvLab</h1>
+        <h1>
+            LuvLab
+        </h1>
 
         <p>
-            A Tiny Love Simulator
+            A Tiny Love World
         </p>
 
 
-        <button onclick="startGame()">
-            ▶ PRESS START
+        <button onclick="enterWorld()">
+            START
         </button>
+
 
     </div>
 
@@ -44,54 +47,71 @@
 
 
 
-<!-- GAME -->
-
-<div class="game" id="game">
 
 
-
-<!-- TOP BAR -->
-
-<header class="top-bar">
+<!-- MAIN GAME -->
 
 
-<div class="level-box">
+<div id="game-screen">
+
+
+
+<!-- HUD -->
+
+<header class="hud">
+
+
+<div class="hud-box">
 
 ❤️
 
-<div>
+<span>
 
-LV.12
+Lv.12
+
+</span>
 
 </div>
 
+
+
+<div class="hud-box">
+
+🪙
+
+<span>
+
+250
+
+</span>
+
 </div>
 
 
 
-<div class="location">
+<div class="hud-center">
 
-📍 Jakarta
+Julia ❤️ Federico
 
 <br>
 
-☀️ 28°C
+<small>
+Private World
+</small>
 
 </div>
 
 
 
-<div class="clock">
+<div class="hud-box">
 
-11:24 PM
+🌙
 
-</div>
+<span id="time">
 
+11:24
 
-
-<div class="battery">
-
-🔋
+</span>
 
 </div>
 
@@ -102,32 +122,31 @@ LV.12
 
 
 
-<!-- LOVE EXP -->
-
-<section class="love-panel">
 
 
-<div class="love-title">
+<!-- LOVE BAR -->
 
-Julia ❤️ Federico
-
-</div>
+<section class="love-bar-box">
 
 
-<div class="love-progress">
+<div class="love-text">
 
-<div 
-class="love-fill"
-id="loveFill">
+Relationship
 
-</div>
+<strong>
+
+72%
+
+</strong>
 
 </div>
 
 
-<div class="love-number">
+<div class="bar">
 
-Love Level 72%
+<div class="bar-fill">
+
+</div>
 
 </div>
 
@@ -140,40 +159,40 @@ Love Level 72%
 
 
 
-
-<!-- ROOM -->
-
-<section class="room-panel">
+<!-- WORLD -->
 
 
-<div class="room-header">
-
-🏠 Private Home
-
-</div>
+<section class="world">
 
 
 
-<div class="room">
-
-
+<!-- WINDOW -->
 
 <div class="window">
 
+<div class="moon">
+
 🌙
-<br>
-✨✨
+
+</div>
+
+<div>
+
+✨ ✨
+
+</div>
 
 </div>
 
 
 
 
-<div class="wall-decoration">
 
-♡
-♡
-♡
+<!-- DECOR -->
+
+<div class="wall-heart">
+
+♡ ♡ ♡
 
 </div>
 
@@ -181,74 +200,100 @@ Love Level 72%
 
 
 
-<!-- JULIA -->
+
+
+<!-- JULIA CHARACTER -->
 
 <div class="character julia">
 
 
-<div class="avatar-circle">
-
-👩🏻
+<div class="hair">
 
 </div>
 
 
-<div class="name-tag">
+<div class="face">
 
-Julia ♀
+◕‿◕
+
+</div>
+
+
+<div class="body">
+
+🧕🏻
+
+</div>
+
+
+<div class="character-name">
+
+Julia
+
+</div>
+
 
 </div>
 
 
 
-</div>
 
 
 
 
 
-
-<!-- FEDE -->
+<!-- FEDE CHARACTER -->
 
 <div class="character fede">
 
 
-<div class="avatar-circle">
+<div class="hair dark">
+
+</div>
+
+
+<div class="face">
+
+◕‿◕
+
+</div>
+
+
+<div class="body">
 
 👨🏻
 
 </div>
 
 
-<div class="name-tag">
+<div class="character-name">
 
-Federico ♂
+Federico
+
+</div>
+
 
 </div>
 
 
 
-</div>
 
 
 
 
+<!-- MOCHI -->
+
+<div class="mochi">
 
 
-
-<!-- PET -->
-
-<div class="pet">
-
-
-<div class="pet-avatar">
+<div class="cat">
 
 🐱
 
 </div>
 
 
-<div class="name-tag">
+<div class="character-name">
 
 Mochi
 
@@ -262,36 +307,36 @@ Mochi
 
 
 
-<!-- FURNITURE -->
 
 
-<div class="sofa">
+<!-- ROOM ITEMS -->
+
+<div class="furniture sofa">
 
 🛋️
 
 </div>
 
 
+<div class="furniture table">
 
-<div class="plant">
+🪵
+
+</div>
+
+
+<div class="furniture plant">
 
 🪴
 
 </div>
 
 
+<div class="furniture lamp">
 
-<div class="tv">
-
-📺
-
-</div>
-
-
-
+💡
 
 </div>
-
 
 
 </section>
@@ -303,43 +348,34 @@ Mochi
 
 
 
-<!-- STATUS CARDS -->
+<!-- STATUS PANEL -->
 
 
-<section class="cards">
+<section class="status-panel">
 
 
-<div class="info-card">
+<div class="status-box">
 
 
-<div class="card-icon">
+<div>
 
 😊
 
 </div>
 
 
-<h3>
-
-Julia
-
-</h3>
-
-
 <p>
 
-Happy
+Julia
 
 </p>
 
 
-<div class="small-bar">
+<span>
 
-<div class="energy">
+Happy
 
-</div>
-
-</div>
+</span>
 
 
 </div>
@@ -347,38 +383,28 @@ Happy
 
 
 
+<div class="status-box">
 
-<div class="info-card">
 
-
-<div class="card-icon">
+<div>
 
 🎧
 
 </div>
 
 
-<h3>
+<p>
 
 Federico
 
-</h3>
-
-
-<p>
-
-Busy
-
 </p>
 
 
-<div class="small-bar">
+<span>
 
-<div class="energy">
+Working
 
-</div>
-
-</div>
+</span>
 
 
 </div>
@@ -387,42 +413,89 @@ Busy
 
 
 
+<div class="status-box">
 
-<div class="info-card">
 
+<div>
 
-<div class="card-icon">
-
-🐾
+🐱
 
 </div>
 
 
-<h3>
+<p>
 
 Mochi
 
-</h3>
-
-
-<p>
-
-Sleepy
-
 </p>
 
 
-<div class="small-bar">
+<span>
 
-<div class="energy">
+Sleepy
 
-</div>
-
-</div>
+</span>
 
 
 </div>
 
+
+</section>
+
+
+
+
+
+
+
+<!-- QUICK ACTION -->
+
+
+<section class="quick-actions">
+
+
+<button onclick="hug()">
+
+❤️
+
+<br>
+
+Hug
+
+</button>
+
+
+<button onclick="feed()">
+
+🐾
+
+<br>
+
+Feed
+
+</button>
+
+
+<button onclick="gift()">
+
+🎁
+
+<br>
+
+Gift
+
+</button>
+
+
+<button onclick="letter()">
+
+💌
+
+<br>
+
+Mail
+
+</button>
 
 
 </section>
@@ -434,40 +507,49 @@ Sleepy
 
 
 
-
-<!-- MENU GRID -->
-
-
-<section class="menu-grid">
+<!-- BOTTOM MENU -->
 
 
-<button onclick="hug()">
+<nav class="bottom-menu">
+
+
+<button>
 
 ❤️
 
 <span>
 
-Hug
+Love
 
 </span>
 
 </button>
 
 
+<button>
 
-<button onclick="feedMochi()">
-
-🐾
+🐱
 
 <span>
 
-Feed
+Pet
 
 </span>
 
 </button>
 
 
+<button>
+
+🏠
+
+<span>
+
+Home
+
+</span>
+
+</button>
 
 
 <button>
@@ -476,45 +558,11 @@ Feed
 
 <span>
 
-Calendar
+Date
 
 </span>
 
 </button>
-
-
-
-
-
-<button>
-
-💌
-
-<span>
-
-Mail
-
-</span>
-
-</button>
-
-
-
-
-
-<button onclick="decorate()">
-
-🏠
-
-<span>
-
-Decorate
-
-</span>
-
-</button>
-
-
 
 
 <button>
@@ -530,133 +578,6 @@ Bag
 </button>
 
 
-
-
-</section>
-
-
-
-
-
-
-
-
-
-
-<!-- BOTTOM PANEL -->
-
-
-<section class="bottom-panel">
-
-
-<div>
-
-💌
-
-<br>
-
-1 New Letter
-
-</div>
-
-
-
-<div>
-
-🪙
-
-<br>
-
-125 Coins
-
-</div>
-
-
-
-<div>
-
-⭐
-
-<br>
-
-Lv.12
-
-</div>
-
-
-</section>
-
-
-
-
-
-
-<!-- NAV -->
-
-<nav>
-
-
-<button>
-
-❤️
-
-<br>
-
-Love
-
-</button>
-
-
-
-<button>
-
-🐱
-
-<br>
-
-Pet
-
-</button>
-
-
-
-
-<button>
-
-🏠
-
-<br>
-
-Home
-
-</button>
-
-
-
-<button>
-
-🛍️
-
-<br>
-
-Shop
-
-</button>
-
-
-
-<button>
-
-⚙️
-
-<br>
-
-Setting
-
-</button>
-
-
-
 </nav>
 
 
@@ -664,7 +585,9 @@ Setting
 
 
 
+
 </div>
+
 
 
 
