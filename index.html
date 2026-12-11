@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -16,21 +15,21 @@
 <body>
 
 
-<div id="start-screen">
+<!-- START -->
+
+<div id="startScreen" class="screen active">
 
     <div class="start-card">
 
-        <div class="heart-logo">
+        <div class="logo">
             ❤️
         </div>
 
         <h1>LuvLab</h1>
 
-        <p>
-            Our Tiny Virtual Home
-        </p>
+        <p>Our Tiny Virtual World</p>
 
-        <button onclick="enterWorld()">
+        <button onclick="openGame()">
             START
         </button>
 
@@ -42,35 +41,38 @@
 
 
 
-<div id="game-screen">
+<!-- APP -->
+
+<div id="app" class="app">
 
 
 
-<!-- HEADER -->
+<!-- TOP HUD -->
 
 <header class="hud">
 
-
-<div class="profile">
-
-❤️ Lv.12
-
-</div>
-
-
-<div class="couple-name">
-
-Julia ♡ Federico
-
-</div>
+    <div class="hud-item">
+        ❤️
+        <span id="loveLevel">
+        72%
+        </span>
+    </div>
 
 
-<div class="date">
+    <div class="title">
+        Julia ♡ Federico
+        <small>
+        Private Home
+        </small>
+    </div>
 
-🌙 11:24 PM
 
-</div>
-
+    <div class="hud-item">
+        🪙
+        <span id="coins">
+        250
+        </span>
+    </div>
 
 </header>
 
@@ -78,113 +80,56 @@ Julia ♡ Federico
 
 
 
-<!-- LOVE -->
 
-<div class="love-container">
-
-
-<div class="love-title">
-
-Relationship
-
-<span>
-72%
-</span>
-
-</div>
+<!-- PAGES -->
 
 
-<div class="love-track">
-
-<div class="love-progress"></div>
-
-</div>
-
-
-</div>
+<main>
 
 
 
+<!-- HOME -->
+
+<section id="homePage" class="page active">
 
 
+<div class="room">
 
-
-<!-- ROOM WORLD -->
-
-
-<section class="home-world">
-
-
-<!-- BACKGROUND -->
-
-
-<div class="wall">
-
-</div>
 
 
 <div class="window">
-
 🌙
 <br>
-✨✨
-
-</div>
-
-
-<div class="decoration">
-
-♡ ♡
-
+✨
 </div>
 
 
 
-
-<!-- FLOOR -->
-
-
-<div class="floor">
-
+<div class="wall-decor">
+♡ ♡ ♡
 </div>
 
 
 
 
 
-<!-- FURNITURE -->
-
-
-<div class="rug">
-
-</div>
-
-
-<div class="sofa">
-
+<div class="furniture sofa">
 🛋️
-
 </div>
 
 
-<div class="coffee-table">
-
-☕
-
-</div>
-
-
-<div class="plant">
-
+<div class="furniture plant">
 🪴
-
 </div>
 
 
-<div class="lamp">
-
+<div class="furniture lamp">
 💡
+</div>
 
+
+<div class="furniture table">
+☕
 </div>
 
 
@@ -192,71 +137,141 @@ Relationship
 
 
 
+<div class="character julia">
 
-<!-- JULIA -->
-
-
-<div class="avatar julia">
-
-
-<div class="head">
-
+<div class="avatar">
 👩🏻
-
 </div>
 
-
-<div class="body">
-
-👗
-
-</div>
-
-
-<div class="tag">
-
+<div class="name">
 Julia
+</div>
 
 </div>
 
 
-</div>
 
 
 
+<div class="character fede">
 
-
-
-
-
-<!-- FEDERICO -->
-
-
-<div class="avatar fede">
-
-
-<div class="head">
-
+<div class="avatar">
 👨🏻
-
 </div>
 
-
-<div class="body">
-
-👕
-
-</div>
-
-
-<div class="tag">
-
+<div class="name">
 Federico
+</div>
+
+</div>
+
+
+
+
+
+<div class="pet">
+
+🐱
+
+<div class="name">
+Mochi
+</div>
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+<div class="quick">
+
+<button onclick="hug()">
+❤️
+<br>
+Hug
+</button>
+
+
+<button onclick="feedMochi()">
+🐱
+<br>
+Feed
+</button>
+
+
+<button onclick="sendGift()">
+🎁
+<br>
+Gift
+</button>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- LOVE PAGE -->
+
+
+<section id="lovePage" class="page">
+
+
+<div class="panel">
+
+<h2>
+❤️ Love Story
+</h2>
+
+
+<div class="big-heart">
+❤️
+</div>
+
+
+<h3>
+Julia & Federico
+</h3>
+
+
+<p>
+Days Together
+</p>
+
+<h1>
+120
+</h1>
+
+
+
+<div class="progress">
+
+<div id="loveBar">
+
+</div>
 
 </div>
 
 
 </div>
+
+
+</section>
+
 
 
 
@@ -268,87 +283,43 @@ Federico
 <!-- MOCHI -->
 
 
-<div class="pet">
+<section id="mochiPage" class="page">
 
 
-<div>
+<div class="panel">
 
+
+<h2>
+🐱 Mochi
+</h2>
+
+
+<div class="big-pet">
 🐱
-
 </div>
 
 
-<span>
-
-Mochi
-
-</span>
+<h3>
+Mochi Status
+</h3>
 
 
-</div>
+<p>
+Happy: <span id="happy">
+80
+</span>%
+</p>
 
 
+<button onclick="feedMochi()">
+🍖 Feed
+</button>
 
 
+<button onclick="playMochi()">
+🎾 Play
+</button>
 
-</section>
-
-
-
-
-
-
-
-
-<!-- STATUS -->
-
-
-<section class="status-row">
-
-
-<div>
-
-😊
-
-<br>
-
-Julia
-
-<br>
-
-Happy
-
-</div>
-
-
-
-<div>
-
-🎧
-
-<br>
-
-Federico
-
-<br>
-
-Working
-
-</div>
-
-
-
-<div>
-
-🐱
-
-<br>
-
-Mochi
-
-<br>
-
-Cute
 
 </div>
 
@@ -362,66 +333,134 @@ Cute
 
 
 
-<!-- ACTION MENU -->
+<!-- CALENDAR -->
 
 
-<section class="game-menu">
+<section id="calendarPage" class="page">
 
 
-<button onclick="hug()">
+<div class="panel">
 
-❤️
-
-<small>
-Love
-</small>
-
-</button>
+<h2>
+📅 Calendar
+</h2>
 
 
-<button onclick="feed()">
+<div class="event">
 
-🐾
+15 January
 
-<small>
-Pet
-</small>
+<br>
 
-</button>
+❤️ Meet Federico
 
-
-<button>
-
-📅
-
-<small>
-Date
-</small>
-
-</button>
+</div>
 
 
-<button>
 
+<div class="event">
+
+20 January
+
+<br>
+
+☕ Date Day
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- MAIL -->
+
+
+<section id="mailPage" class="page">
+
+
+<div class="panel">
+
+
+<h2>
+💌 Mail
+</h2>
+
+
+<div class="letter">
+
+
+From Federico ❤️
+
+
+<br><br>
+
+
+"Good morning honey..."
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- BAG -->
+
+
+<section id="bagPage" class="page">
+
+
+<div class="panel">
+
+<h2>
+🎒 Inventory
+</h2>
+
+
+<div class="items">
+
+
+<div>
+🎀
+Ribbon
+</div>
+
+
+<div>
+☕
+Coffee
+</div>
+
+
+<div>
 💌
-
-<small>
-Mail
-</small>
-
-</button>
+Letter
+</div>
 
 
-<button>
+</div>
 
-🎒
 
-<small>
-Bag
-</small>
-
-</button>
-
+</div>
 
 
 </section>
@@ -432,44 +471,178 @@ Bag
 
 
 
-<!-- BOTTOM -->
 
-<nav>
+
+<!-- SHOP -->
+
+
+<section id="shopPage" class="page">
+
+
+<div class="panel">
+
+
+<h2>
+🛍️ Shop
+</h2>
+
+
+<button onclick="buyItem('🌹 Rose')">
+🌹 Rose
+<br>
+50 coins
+</button>
+
+
+
+<button onclick="buyItem('🪴 Plant')">
+🪴 Plant
+<br>
+80 coins
+</button>
+
+
+
+<button onclick="buyItem('🛋️ Sofa')">
+🛋️ Sofa
+<br>
+150 coins
+</button>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- WARDROBE -->
+
+
+<section id="wardrobePage" class="page">
+
+
+<div class="panel">
+
+
+<h2>
+👗 Wardrobe
+</h2>
 
 
 <button>
+🎀 Cute Outfit
+</button>
 
+
+<button>
+❤️ Date Outfit
+</button>
+
+
+<button>
+🌸 Casual
+</button>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- AWARDS -->
+
+
+<section id="awardPage" class="page">
+
+
+<div class="panel">
+
+
+<h2>
+🏆 Awards
+</h2>
+
+
+<div>
+❤️ First Love
+</div>
+
+
+<div>
+🐱 Mochi Caretaker
+</div>
+
+
+<div>
+🏠 Home Builder
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+</main>
+
+
+
+
+
+
+
+
+<!-- NAV -->
+
+<nav class="nav">
+
+
+<button onclick="showPage('homePage')">
 🏠
-
-Home
-
 </button>
 
 
-<button>
-
-🛍️
-
-Shop
-
+<button onclick="showPage('lovePage')">
+❤️
 </button>
 
 
-<button>
-
-👗
-
-Wardrobe
-
+<button onclick="showPage('mochiPage')">
+🐱
 </button>
 
 
-<button>
+<button onclick="showPage('calendarPage')">
+📅
+</button>
 
-🏆
 
-Awards
+<button onclick="showPage('mailPage')">
+💌
+</button>
 
+
+<button onclick="showPage('bagPage')">
+🎒
 </button>
 
 
@@ -482,8 +655,8 @@ Awards
 
 
 
-<script src="script.js"></script>
 
+<script src="script.js"></script>
 
 </body>
 
