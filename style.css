@@ -809,3 +809,175 @@ scale(1);
 }
 
 }
+/* =========================
+   LUVLAB ICON POLISH
+========================= */
+
+
+.nav button,
+.quick button{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+
+
+.nav button::after,
+.quick button::after{
+
+content:"";
+
+position:absolute;
+
+inset:5px;
+
+border-radius:inherit;
+
+border:2px solid rgba(255,255,255,.6);
+
+pointer-events:none;
+
+}
+
+
+
+.nav button:hover,
+.quick button:hover{
+
+transform:
+translateY(-5px);
+
+filter:
+brightness(1.05);
+
+}
+
+
+
+
+/* GAME BADGE */
+
+.badge{
+
+display:inline-flex;
+
+align-items:center;
+
+justify-content:center;
+
+width:45px;
+
+height:45px;
+
+background:#ff709e;
+
+color:white;
+
+border:3px solid #382844;
+
+border-radius:50%;
+
+font-weight:bold;
+
+}
+
+
+
+
+/* ITEM CARD */
+
+.item-card{
+
+background:#fff;
+
+border:3px solid #382844;
+
+border-radius:20px;
+
+padding:15px;
+
+transition:.2s;
+
+}
+
+
+
+.item-card:hover{
+
+transform:
+translateY(-5px);
+
+}
+
+
+
+
+
+/* HEART FLOAT */
+
+.heart-pop{
+
+position:absolute;
+
+font-size:25px;
+
+animation:
+heartFloat 1.2s forwards;
+
+z-index:20;
+
+}
+
+
+
+@keyframes heartFloat{
+
+
+0%{
+
+opacity:0;
+
+transform:
+translateY(0)
+scale(.5);
+
+}
+
+
+30%{
+
+opacity:1;
+
+}
+
+
+100%{
+
+opacity:0;
+
+transform:
+translateY(-80px)
+scale(1.2);
+
+}
+
+}
+
+
+
+
+/* PIXEL STYLE */
+
+.panel,
+.room,
+.start-card,
+.quick button,
+.nav button{
+
+image-rendering:
+pixelated;
+
+}
