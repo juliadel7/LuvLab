@@ -1,15 +1,15 @@
 // =====================================
-// LUVLAB ENGINE FINAL v1
+// LUVLAB FINAL ENGINE
 // =====================================
 
 
-const defaultData = {
+const defaultState = {
 
     love:72,
 
     coins:250,
 
-    mochiHappy:80,
+    mochi:80,
 
     inventory:[
         "🎀 Ribbon",
@@ -17,28 +17,32 @@ const defaultData = {
         "💌 Letter"
     ],
 
-    purchased:[]
+    wardrobe:[
+        "Cute Outfit"
+    ],
+
+    memories:0
 
 };
 
 
 
-let gameData =
+let state =
 JSON.parse(
-localStorage.getItem("luvLabData")
+localStorage.getItem("luvLabSave")
 )
 ||
-defaultData;
+defaultState;
 
 
 
 
 
-function saveData(){
+function save(){
 
 localStorage.setItem(
-"luvLabData",
-JSON.stringify(gameData)
+"luvLabSave",
+JSON.stringify(state)
 );
 
 }
@@ -48,9 +52,10 @@ JSON.stringify(gameData)
 
 
 
-// ============================
+
+// ==========================
 // START
-// ============================
+// ==========================
 
 
 function openGame(){
@@ -66,7 +71,7 @@ document
 .style.display="block";
 
 
-updateUI();
+update();
 
 
 popup(
@@ -84,27 +89,35 @@ popup(
 
 
 
-// ============================
-// NAVIGATION
-// ============================
+// ==========================
+// PAGE NAVIGATION
+// ==========================
 
 
-function showPage(page){
+function showPage(id){
 
 
 document
 .querySelectorAll(".page")
-.forEach(p=>{
+.forEach(page=>{
 
-p.classList.remove("active");
+page.classList.remove("active");
 
 });
 
 
 
-document
-.getElementById(page)
-.classList.add("active");
+let target =
+document.getElementById(id);
+
+
+
+if(target){
+
+target.classList.add("active");
+
+}
+
 
 
 }
@@ -117,29 +130,35 @@ document
 
 
 
-// ============================
-// LOVE SYSTEM
-// ============================
-
-
-function addLove(amount){
-
-
-gameData.love += amount;
+// ==========================
+// LOVE
+// ==========================
 
 
 
-if(gameData.love>100){
+function addLove(value){
 
-gameData.love=100;
+
+state.love += value;
+
+
+
+if(state.love > 100){
+
+state.love = 100;
 
 }
 
 
 
-saveData();
+state.memories++;
 
-updateUI();
+
+save();
+
+
+update();
+
 
 }
 
@@ -147,6 +166,7 @@ updateUI();
 
 
 function hug(){
+
 
 addLove(5);
 
@@ -165,55 +185,52 @@ popup(
 
 
 
-// ============================
+// ==========================
 // MOCHI
-// ============================
+// ==========================
 
 
 
 function feedMochi(){
 
 
-if(gameData.coins>=10){
+if(state.coins < 10){
 
+popup(
+"Need coins 🪙"
+);
 
-gameData.coins-=10;
-
-
-gameData.mochiHappy+=10;
-
-
-
-if(gameData.mochiHappy>100){
-
-gameData.mochiHappy=100;
+return;
 
 }
 
 
-saveData();
+
+state.coins -=10;
 
 
-updateUI();
+state.mochi +=10;
+
+
+
+if(state.mochi >100){
+
+state.mochi=100;
+
+}
+
+
+
+save();
+
+
+update();
+
 
 
 popup(
-"🐱 Mochi is happy!"
+"🐱 Mochi loves it!"
 );
-
-
-
-}
-
-else{
-
-
-popup(
-"Need more coins 🪙"
-);
-
-
-}
 
 
 }
@@ -225,26 +242,27 @@ popup(
 function playMochi(){
 
 
-gameData.mochiHappy+=5;
+state.mochi +=5;
 
 
-if(gameData.mochiHappy>100){
 
-gameData.mochiHappy=100;
+if(state.mochi>100){
+
+state.mochi=100;
 
 }
 
 
 
-saveData();
+save();
 
 
-updateUI();
+update();
 
 
 
 popup(
-"🐾 Mochi played!"
+"🎾 Mochi is playing!"
 );
 
 
@@ -258,37 +276,87 @@ popup(
 
 
 
-// ============================
+
+// ==========================
+// GIFT
+// ==========================
+
+
+
+function sendGift(){
+
+
+if(state.coins < 30){
+
+popup(
+"Need more coins 🪙"
+);
+
+return;
+
+}
+
+
+
+state.coins -=30;
+
+
+addLove(8);
+
+
+
+popup(
+"🎁 Gift delivered ❤️"
+);
+
+
+}
+
+
+
+
+
+
+
+
+
+// ==========================
 // SHOP
-// ============================
+// ==========================
 
 
 
 function buyItem(item){
 
 
+
 let price=50;
 
 
 
-if(gameData.coins>=price){
+if(state.coins < price){
 
+popup(
+"Not enough coins"
+);
 
-gameData.coins-=price;
+return;
 
-
-gameData.purchased.push(item);
-
-
-gameData.inventory.push(item);
-
-
-
-saveData();
+}
 
 
 
-updateUI();
+state.coins -=price;
+
+
+state.inventory.push(item);
+
+
+
+save();
+
+
+update();
 
 
 
@@ -300,19 +368,6 @@ popup(
 
 }
 
-else{
-
-
-popup(
-"Not enough coins"
-);
-
-
-
-}
-
-
-}
 
 
 
@@ -321,97 +376,58 @@ popup(
 
 
 
-// ============================
-// GIFT
-// ============================
-
-
-
-function sendGift(){
-
-
-if(gameData.coins>=30){
-
-
-gameData.coins-=30;
-
-
-addLove(8);
-
-
-
-popup(
-"🎁 Gift sent ❤️"
-);
-
-
-
-}
-
-else{
-
-
-popup(
-"Need more coins"
-);
-
-
-}
-
-
-
-}
-
-
-
-
-
-
-
-
-
-
-// ============================
+// ==========================
 // UI UPDATE
-// ============================
+// ==========================
 
 
-function updateUI(){
+
+function update(){
 
 
 
 let love =
-document.getElementById("loveLevel");
+document.getElementById(
+"loveLevel"
+);
 
 
-let coin =
-document.getElementById("coins");
+
+let coins =
+document.getElementById(
+"coins"
+);
 
 
 
 let happy =
-document.getElementById("happy");
+document.getElementById(
+"happy"
+);
 
 
 
 let bar =
-document.getElementById("loveBar");
+document.getElementById(
+"loveBar"
+);
+
 
 
 
 if(love){
 
 love.innerHTML =
-gameData.love+"%";
+state.love+"%";
 
 }
 
 
 
-if(coin){
+if(coins){
 
-coin.innerHTML =
-gameData.coins;
+coins.innerHTML =
+state.coins;
 
 }
 
@@ -420,7 +436,7 @@ gameData.coins;
 if(happy){
 
 happy.innerHTML =
-gameData.mochiHappy;
+state.mochi;
 
 }
 
@@ -429,7 +445,7 @@ gameData.mochiHappy;
 if(bar){
 
 bar.style.width =
-gameData.love+"%";
+state.love+"%";
 
 }
 
@@ -444,31 +460,33 @@ gameData.love+"%";
 
 
 
-// ============================
+
+// ==========================
 // POPUP
-// ============================
+// ==========================
+
 
 
 function popup(text){
 
 
-let div =
+let box =
 document.createElement("div");
 
 
-div.className="popup";
+box.className="popup";
 
 
-div.innerHTML=text;
+box.innerHTML=text;
 
 
-document.body.appendChild(div);
+document.body.appendChild(box);
 
 
 
 setTimeout(()=>{
 
-div.remove();
+box.remove();
 
 },2000);
 
@@ -482,12 +500,44 @@ div.remove();
 
 
 
-// INIT
 
 
-updateUI();
+// ==========================
+// DAILY LOVE PASSIVE
+// ==========================
+
+
+setInterval(()=>{
+
+
+if(state.love < 100){
+
+
+state.love +=0.1;
+
+
+save();
+
+
+update();
+
+
+}
+
+
+},60000);
+
+
+
+
+
+
+
+
+
+update();
 
 
 console.log(
-"LuvLab loaded ❤️"
+"LuvLab Final Engine Loaded ❤️"
 );
