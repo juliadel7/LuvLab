@@ -1,19 +1,17 @@
-// ======================================
-// LUVLAB GAME ENGINE v1.0
-// ======================================
+// =================================
+// LUVLAB GAME SYSTEM v2
+// =================================
 
 
-// DATA
+let player = {
 
-let luvData = {
+love:72,
 
-    love:72,
+coin:250,
 
-    coins:250,
+mochiHappy:80,
 
-    mochi:80,
-
-    letters:1
+days:120
 
 };
 
@@ -22,24 +20,25 @@ let luvData = {
 
 // LOAD SAVE
 
-const saved = localStorage.getItem("LuvLabSave");
+const saved =
+localStorage.getItem("luvlab");
 
 
 if(saved){
 
-    luvData = JSON.parse(saved);
+player = JSON.parse(saved);
 
 }
 
 
 
 
-function save(){
+function saveGame(){
 
-    localStorage.setItem(
-        "LuvLabSave",
-        JSON.stringify(luvData)
-    );
+localStorage.setItem(
+"luvlab",
+JSON.stringify(player)
+);
 
 }
 
@@ -49,78 +48,32 @@ function save(){
 
 
 
-// ======================================
-// START GAME
-// ======================================
+// =================================
+// ENTER WORLD
+// =================================
 
 
 function enterWorld(){
 
-    document
-    .getElementById("start-screen")
-    .style.display="none";
+
+document
+.getElementById("start-screen")
+.style.display="none";
 
 
-    document
-    .getElementById("game-screen")
-    .style.display="block";
+document
+.getElementById("game-screen")
+.style.display="block";
 
 
-    message(
-        "Welcome to your private world ❤️"
-    );
-
-
-}
-
-
-
-
-
-
-
-
-// ======================================
-// CLOCK
-// ======================================
-
-
-function updateClock(){
-
-
-    const now = new Date();
-
-
-    let h = now.getHours();
-
-    let m = now.getMinutes();
-
-
-
-    if(m < 10){
-
-        m="0"+m;
-
-    }
-
-
-
-    document
-    .getElementById("time")
-    .innerHTML =
-    h + ":" + m;
-
-
-}
-
-
-setInterval(
-    updateClock,
-    1000
+popup(
+"Welcome home ❤️"
 );
 
 
-updateClock();
+saveGame();
+
+}
 
 
 
@@ -130,50 +83,102 @@ updateClock();
 
 
 
-// ======================================
-// LOVE SYSTEM
-// ======================================
+// =================================
+// CLOCK
+// =================================
 
+
+function clock(){
+
+
+let now =
+new Date();
+
+
+let h =
+now.getHours();
+
+
+let m =
+now.getMinutes();
+
+
+
+if(m < 10){
+
+m="0"+m;
+
+}
+
+
+
+let date =
+document.querySelector(".date");
+
+
+if(date){
+
+date.innerHTML =
+"🌙 "+h+":"+m;
+
+}
+
+
+}
+
+
+setInterval(clock,1000);
+
+clock();
+
+
+
+
+
+
+
+
+
+// =================================
+// LOVE
+// =================================
 
 
 function updateLove(){
 
 
-    document
-    .querySelector(".bar-fill")
-    .style.width =
-    luvData.love+"%";
+let bar =
+document.querySelector(".love-progress");
 
 
+if(bar){
 
-    document
-    .querySelector(".love-text strong")
-    .innerHTML =
-    luvData.love+"%";
-
+bar.style.width =
+player.love+"%";
 
 }
 
+
+}
 
 
 
 function addLove(amount){
 
 
-    luvData.love += amount;
+player.love += amount;
 
 
-    if(luvData.love > 100){
+if(player.love>100){
 
-        luvData.love = 100;
+player.love=100;
 
-    }
+}
 
 
+updateLove();
 
-    save();
-
-    updateLove();
+saveGame();
 
 
 }
@@ -186,21 +191,20 @@ function addLove(amount){
 
 
 
-// ======================================
-// ACTION BUTTON
-// ======================================
-
+// =================================
+// BUTTON ACTION
+// =================================
 
 
 function hug(){
 
 
-    addLove(5);
+addLove(5);
 
 
-    message(
-        "❤️ You hugged Federico +5 Love"
-    );
+popup(
+"❤️ Hug +5 Love"
+);
 
 
 }
@@ -211,46 +215,37 @@ function hug(){
 function feed(){
 
 
-    if(luvData.coins >= 10){
+if(player.coin>=10){
 
 
-        luvData.coins -=10;
+player.coin-=10;
 
 
-        luvData.mochi +=10;
+player.mochiHappy+=10;
 
 
-        if(luvData.mochi>100){
-
-            luvData.mochi=100;
-
-        }
+saveGame();
 
 
-        save();
-
-
-
-        message(
-        "🐱 Mochi is happy! -10 coins"
-        );
-
-
-    }
-
-    else{
-
-
-        message(
-        "🪙 Need more coins"
-        );
-
-
-    }
+popup(
+"🐱 Mochi is happy!"
+);
 
 
 }
 
+else{
+
+
+popup(
+"Need coins 🪙"
+);
+
+
+}
+
+
+}
 
 
 
@@ -259,56 +254,31 @@ function feed(){
 function gift(){
 
 
-    if(luvData.coins >=50){
+if(player.coin>=50){
 
 
-        luvData.coins-=50;
+player.coin-=50;
 
 
-        addLove(10);
+addLove(10);
 
 
-
-        message(
-        "🎁 Gift sent! +10 Love"
-        );
-
-
-
-    }
-
-
-    else{
-
-
-        message(
-        "🪙 Not enough coins"
-        );
-
-
-    }
+popup(
+"🎁 Gift sent +10 Love"
+);
 
 
 }
 
+else{
 
 
+popup(
+"Not enough coins"
+);
 
 
-
-function letter(){
-
-
-    luvData.letters++;
-
-
-    save();
-
-
-
-    message(
-    "💌 New love letter saved"
-    );
+}
 
 
 }
@@ -320,25 +290,38 @@ function letter(){
 
 
 
-
-// ======================================
-// MESSAGE
-// ======================================
-
+// =================================
+// POPUP
+// =================================
 
 
-function message(text){
+function popup(text){
 
 
-    let old =
-    document.querySelector(".hud-center small");
+let box =
+document.createElement("div");
 
 
-    if(old){
+box.className =
+"popup";
 
-        old.innerHTML=text;
 
-    }
+box.innerHTML =
+text;
+
+
+
+document.body.appendChild(box);
+
+
+
+setTimeout(()=>{
+
+
+box.remove();
+
+
+},2000);
 
 
 }
@@ -350,44 +333,12 @@ function message(text){
 
 
 
+// INIT
 
-// ======================================
-// PASSIVE LOVE
-// ======================================
-
-
-setInterval(()=>{
-
-
-    if(luvData.love < 100){
-
-
-        luvData.love +=0.1;
-
-
-        save();
-
-        updateLove();
-
-
-    }
-
-
-},60000);
-
-
-
-
-
-
-
-
-
-// INITIAL
 
 updateLove();
 
 
 console.log(
-"❤️ LuvLab v1.0 loaded"
+"LuvLab v2 loaded ❤️"
 );
