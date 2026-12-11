@@ -1,225 +1,30 @@
 *{
-box-sizing:border-box;
+    box-sizing:border-box;
 }
 
 
 body{
 
-margin:0;
+    margin:0;
 
-min-height:100vh;
+    min-height:100vh;
 
-background:
-linear-gradient(
-135deg,
-#d8c7ff,
-#ffd9e8
-);
+    background:
+    linear-gradient(
+    135deg,
+    #d8c8ff,
+    #ffd9e8
+    );
 
-font-family:
-"Courier New",
-monospace;
+    display:flex;
 
-display:flex;
+    justify-content:center;
 
-justify-content:center;
+    align-items:center;
 
-align-items:center;
-
-}
-
-
-
-/* =====================
-PHONE FRAME
-===================== */
-
-
-.game{
-
-display:none;
-
-}
-
-
-
-.phone,
-.game{
-
-width:390px;
-
-height:850px;
-
-background:#fff8fd;
-
-border-radius:35px;
-
-overflow:hidden;
-
-position:relative;
-
-box-shadow:
-0 20px 50px rgba(0,0,0,.18);
-
-border:5px solid #403451;
-
-}
-
-
-
-
-
-/* =====================
-SPLASH
-===================== */
-
-
-.splash{
-
-position:fixed;
-
-inset:0;
-
-background:
-
-linear-gradient(
-135deg,
-#ffc8df,
-#cfc3ff
-);
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-z-index:99;
-
-}
-
-
-.logo-box{
-
-width:300px;
-
-padding:40px 20px;
-
-background:#fff6fc;
-
-border-radius:30px;
-
-text-align:center;
-
-box-shadow:
-0 10px 30px rgba(0,0,0,.15);
-
-}
-
-
-.logo-heart{
-
-font-size:70px;
-
-}
-
-
-
-.logo-box h1{
-
-font-size:45px;
-
-margin:10px;
-
-color:#ef5d91;
-
-text-shadow:
-2px 2px #ffc1d7;
-
-}
-
-
-
-.logo-box p{
-
-color:#776b88;
-
-}
-
-
-
-.logo-box button{
-
-margin-top:30px;
-
-padding:15px 35px;
-
-border:none;
-
-border-radius:25px;
-
-background:#ef6d9c;
-
-color:white;
-
-font-weight:bold;
-
-font-size:16px;
-
-}
-
-
-
-
-
-
-
-/* =====================
-TOP BAR
-===================== */
-
-
-.top-bar{
-
-height:90px;
-
-background:#ffc5db;
-
-display:flex;
-
-align-items:center;
-
-justify-content:space-around;
-
-font-size:13px;
-
-border-bottom:3px solid #e6a8c2;
-
-}
-
-
-
-.level-box{
-
-text-align:center;
-
-font-size:22px;
-
-font-weight:bold;
-
-}
-
-
-.location{
-
-text-align:center;
-
-}
-
-
-.clock{
-
-font-weight:bold;
+    font-family:
+    "Courier New",
+    monospace;
 
 }
 
@@ -229,175 +34,436 @@ font-weight:bold;
 
 
 /* =====================
-LOVE
+START SCREEN
 ===================== */
 
 
-.love-panel{
+#start-screen{
 
-padding:15px;
+    position:fixed;
 
-background:#fff1f8;
+    inset:0;
 
-text-align:center;
+    display:flex;
 
-}
+    justify-content:center;
 
+    align-items:center;
 
+    background:
 
-.love-title{
+    linear-gradient(
+    135deg,
+    #ffcde1,
+    #d9ccff
+    );
 
-font-size:18px;
-
-font-weight:bold;
-
-}
-
-
-
-.love-progress{
-
-height:18px;
-
-background:#eaddea;
-
-border-radius:20px;
-
-margin-top:10px;
-
-overflow:hidden;
+    z-index:10;
 
 }
 
 
 
-.love-fill{
+.start-card{
 
-width:72%;
+    width:320px;
 
-height:100%;
+    padding:40px 25px;
 
-background:
+    background:#fff8fc;
 
-linear-gradient(
-90deg,
-#ff6f9d,
-#ffc0d8
-);
+    border-radius:30px;
+
+    text-align:center;
+
+    border:5px solid #49375f;
+
+    box-shadow:
+
+    8px 8px 0 #49375f;
+
+}
+
+
+
+.heart-logo{
+
+    font-size:80px;
+
+}
+
+
+.start-card h1{
+
+    margin:10px 0;
+
+    font-size:45px;
+
+    color:#ff6f9f;
+
+    text-shadow:
+
+    3px 3px #ffd0df;
+
+}
+
+
+
+.start-card p{
+
+    color:#756580;
 
 }
 
 
 
 
-.love-number{
+.start-card button{
 
-font-size:12px;
+    margin-top:25px;
 
-margin-top:5px;
+    width:180px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:20px;
+
+    background:#ff7da8;
+
+    color:white;
+
+    font-weight:bold;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    box-shadow:
+
+    0 5px 0 #cc557d;
 
 }
+
+
+
+
 
 
 
 
 
 /* =====================
-ROOM
+GAME FRAME
 ===================== */
 
 
-.room-panel{
+#game-screen{
 
-padding:10px;
+    display:none;
+
+    width:390px;
+
+    height:850px;
+
+    background:#fff5fa;
+
+    border-radius:35px;
+
+    overflow:hidden;
+
+    border:
+
+    6px solid #3d304d;
+
+
+    box-shadow:
+
+    12px 12px 0 #3d304d;
+
+    position:relative;
+
+}
+
+
+
+
+
+
+
+
+
+/* =====================
+HUD
+===================== */
+
+
+.hud{
+
+    height:80px;
+
+    background:#ffc5db;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-around;
+
+    border-bottom:
+
+    4px solid #e49ab9;
 
 }
 
 
-.room-header{
 
-background:#f3dcff;
+.hud-box{
 
-padding:10px;
+    background:#fff7fc;
 
-border-radius:15px 15px 0 0;
+    border-radius:15px;
 
-font-weight:bold;
+    padding:8px;
+
+    text-align:center;
+
+    font-size:12px;
+
+    border:
+
+    2px solid #49375f;
+
+}
+
+
+
+.hud-box span{
+
+    display:block;
+
+    font-weight:bold;
 
 }
 
 
 
-.room{
+.hud-center{
 
-height:300px;
+    text-align:center;
 
-position:relative;
+    font-size:13px;
 
-overflow:hidden;
+    font-weight:bold;
 
-border-radius:0 0 20px 20px;
+}
 
 
-background:
 
-linear-gradient(
-#bde6ff 0%,
-#e7f7ff 55%,
-#d7a879 55%
-);
+.hud-center small{
+
+    font-size:10px;
+
+}
+
+
+
+
+
+
+
+
+
+/* =====================
+LOVE BAR
+===================== */
+
+
+.love-bar-box{
+
+    padding:12px;
+
+    background:#fff0f7;
+
+}
+
+
+
+.love-text{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    font-size:13px;
+
+}
+
+
+
+.bar{
+
+    margin-top:8px;
+
+    height:14px;
+
+    background:#eadbe8;
+
+    border-radius:20px;
+
+    border:2px solid #49375f;
+
+    overflow:hidden;
+
+}
+
+
+
+.bar-fill{
+
+    width:72%;
+
+    height:100%;
+
+    background:
+
+    linear-gradient(
+    90deg,
+    #ff6f9f,
+    #ffc1d8
+    );
+
+}
+
+
+
+
+
+
+
+
+
+
+/* =====================
+WORLD
+===================== */
+
+
+.world{
+
+    height:360px;
+
+    position:relative;
+
+    overflow:hidden;
+
+
+    background:
+
+    linear-gradient(
+    #bce7ff 0%,
+    #eaf8ff 55%,
+    #c99362 55%
+    );
 
 
 }
+
+
+
+.world:after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:0;
+
+    left:0;
+
+    right:0;
+
+    height:20px;
+
+    background:#a86d43;
+
+}
+
+
+
 
 
 
 .window{
 
-position:absolute;
+    position:absolute;
 
-top:25px;
+    top:30px;
 
-left:25px;
+    left:25px;
 
-background:white;
+    width:80px;
 
-padding:15px;
+    height:90px;
 
-border-radius:15px;
+    background:#ffffff;
 
-}
+    border:
 
+    5px solid #83c8ee;
 
-.wall-decoration{
+    border-radius:15px;
 
-position:absolute;
+    text-align:center;
 
-top:15px;
-
-right:30px;
-
-color:#ff99bd;
+    padding-top:20px;
 
 }
 
 
 
 
-/* CHARACTER */
+
+.wall-heart{
+
+    position:absolute;
+
+    top:30px;
+
+    right:30px;
+
+    color:#ff91b7;
+
+    font-size:25px;
+
+}
+
+
+
+
+
+
+
+
+
+
+/* =====================
+CHARACTERS
+===================== */
 
 
 .character{
 
-position:absolute;
+    position:absolute;
 
-bottom:55px;
+    bottom:55px;
 
-text-align:center;
+    text-align:center;
 
-animation:
+    animation:
 
-float 2s infinite;
+    bounce 2s infinite;
 
 }
 
@@ -405,7 +471,7 @@ float 2s infinite;
 
 .julia{
 
-left:55px;
+    left:65px;
 
 }
 
@@ -413,7 +479,7 @@ left:55px;
 
 .fede{
 
-right:55px;
+    right:65px;
 
 }
 
@@ -421,194 +487,151 @@ right:55px;
 
 .avatar-circle{
 
-width:75px;
+    width:75px;
 
-height:75px;
+    height:75px;
 
-border-radius:50%;
+    background:#ffe2ef;
 
-background:#fff;
+    border-radius:50%;
 
-display:flex;
+    border:
 
-align-items:center;
+    4px solid #49375f;
 
-justify-content:center;
+    display:flex;
 
-font-size:45px;
+    align-items:center;
 
-border:4px solid #f2b7cf;
+    justify-content:center;
 
-}
-
-
-
-.name-tag{
-
-margin-top:5px;
-
-background:white;
-
-padding:5px 12px;
-
-border-radius:20px;
-
-font-size:12px;
+    font-size:35px;
 
 }
 
 
 
+.body{
 
-.pet{
-
-position:absolute;
-
-bottom:20px;
-
-left:165px;
-
-text-align:center;
-
-animation:
-
-float 3s infinite;
+    font-size:35px;
 
 }
 
 
 
-.pet-avatar{
+.character-name{
 
-font-size:50px;
+    margin-top:5px;
+
+    background:white;
+
+    padding:5px 12px;
+
+    border-radius:15px;
+
+    border:
+
+    2px solid #49375f;
+
+    font-size:11px;
 
 }
 
 
 
 
-/* furniture */
+
+.mochi{
+
+    position:absolute;
+
+    bottom:35px;
+
+    left:160px;
+
+    text-align:center;
+
+    animation:
+
+    bounce 3s infinite;
+
+}
+
+
+
+.cat{
+
+    font-size:45px;
+
+}
+
+
+
+
+
+
+
+/* =====================
+FURNITURE
+===================== */
+
+
+.furniture{
+
+    position:absolute;
+
+}
+
 
 
 .sofa{
 
-position:absolute;
+    right:15px;
 
-right:20px;
+    bottom:20px;
 
-bottom:20px;
-
-font-size:55px;
+    font-size:60px;
 
 }
+
+
+
+.table{
+
+    left:145px;
+
+    bottom:35px;
+
+    font-size:35px;
+
+}
+
 
 
 .plant{
 
-position:absolute;
+    left:15px;
 
-left:15px;
+    bottom:25px;
 
-bottom:20px;
-
-font-size:45px;
-
-}
-
-
-.tv{
-
-position:absolute;
-
-right:150px;
-
-bottom:60px;
-
-font-size:35px;
+    font-size:45px;
 
 }
 
 
 
+.lamp{
 
+    right:120px;
 
-/* =====================
-CARDS
-===================== */
+    top:90px;
 
-
-.cards{
-
-display:flex;
-
-gap:8px;
-
-padding:10px;
+    font-size:35px;
 
 }
 
 
 
-.info-card{
-
-flex:1;
-
-background:white;
-
-border-radius:20px;
-
-padding:10px;
-
-text-align:center;
-
-box-shadow:
-0 5px 15px rgba(0,0,0,.08);
-
-font-size:11px;
-
-}
-
-
-
-.card-icon{
-
-font-size:25px;
-
-}
-
-
-
-.info-card h3{
-
-margin:5px;
-
-}
-
-
-
-.small-bar{
-
-height:8px;
-
-background:#eee;
-
-border-radius:20px;
-
-}
-
-
-
-.energy{
-
-height:100%;
-
-width:70%;
-
-background:#ff8fb3;
-
-border-radius:20px;
-
-}
 
 
 
@@ -616,115 +639,110 @@ border-radius:20px;
 
 
 /* =====================
-MENU
+STATUS
 ===================== */
 
 
-.menu-grid{
+.status-panel{
 
-display:grid;
+    display:flex;
 
-grid-template-columns:
-repeat(3,1fr);
+    gap:8px;
 
-gap:10px;
-
-padding:10px;
+    padding:10px;
 
 }
 
 
 
-.menu-grid button{
+.status-box{
 
-height:70px;
+    flex:1;
 
-border:none;
+    background:white;
 
-border-radius:18px;
+    border-radius:15px;
 
-background:#f6d8eb;
+    text-align:center;
 
-font-size:22px;
+    padding:8px;
+
+    border:
+
+    2px solid #efd5e5;
+
+    font-size:11px;
+
+}
+
+
+
+.status-box div{
+
+    font-size:25px;
 
 }
 
 
 
-.menu-grid span{
+.status-box p{
 
-display:block;
+    margin:4px;
 
-font-size:11px;
+    font-weight:bold;
 
 }
+
+
+
+.status-box span{
+
+    color:#888;
+
+}
+
+
+
+
+
 
 
 
 
 /* =====================
-BOTTOM
+ACTION
 ===================== */
 
 
-.bottom-panel{
+.quick-actions{
 
-display:flex;
+    display:flex;
 
-justify-content:space-around;
+    justify-content:space-around;
 
-background:#fff0f8;
-
-padding:10px;
-
-text-align:center;
-
-font-size:12px;
+    padding:8px;
 
 }
 
 
 
+.quick-actions button{
 
-nav{
+    width:70px;
 
-position:absolute;
+    height:60px;
 
-bottom:0;
+    border:none;
 
-width:100%;
+    background:#f6d7ea;
 
-height:75px;
+    border-radius:18px;
 
-background:white;
+    border:
 
-border-top:3px solid #f3d6e7;
+    2px solid #49375f;
 
-display:flex;
-
-justify-content:space-around;
-
-align-items:center;
-
-}
-
-
-
-nav button{
-
-border:none;
-
-background:none;
-
-font-size:12px;
-
-}
-
-
-
-nav button:first-line{
-
-font-size:22px;
+    font-size:12px;
 
 }
 
@@ -732,7 +750,70 @@ font-size:22px;
 
 
 
-@keyframes float{
+
+
+
+
+/* =====================
+BOTTOM MENU
+===================== */
+
+
+.bottom-menu{
+
+    position:absolute;
+
+    bottom:0;
+
+    left:0;
+
+    right:0;
+
+    height:75px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    align-items:center;
+
+    border-top:
+
+    4px solid #efd5e5;
+
+}
+
+
+
+.bottom-menu button{
+
+    border:none;
+
+    background:none;
+
+    font-size:22px;
+
+}
+
+
+
+.bottom-menu span{
+
+    display:block;
+
+    font-size:10px;
+
+}
+
+
+
+
+
+
+
+@keyframes bounce{
 
 
 0%,100%{
@@ -745,6 +826,30 @@ transform:translateY(0);
 50%{
 
 transform:translateY(-8px);
+
+}
+
+
+}
+
+
+
+
+
+
+
+@media(max-width:450px){
+
+
+#game-screen{
+
+    width:100vw;
+
+    height:100vh;
+
+    border-radius:0;
+
+    border:none;
 
 }
 
