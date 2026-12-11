@@ -1,139 +1,87 @@
-// =================================
-// LuvLab v0.1
-// Core System
-// =================================
+function update(){
+
+document.getElementById("love").innerHTML =
+gameData.player.love;
 
 
-
-// CLOCK SYSTEM
-
-function updateTime(){
-
-const now = new Date();
+document.getElementById("coins").innerHTML =
+gameData.player.coins;
 
 
-let hour = now.getHours();
-
-let minute = now.getMinutes();
-
-
-if(minute < 10){
-
-minute = "0" + minute;
-
-}
-
-
-let time = `${hour}:${minute}`;
-
-
-
-document.querySelector(".time").innerHTML =
-time + " ❤️";
+document.getElementById("playerName").innerHTML =
+gameData.player.name;
 
 
 }
 
 
 
-setInterval(updateTime,1000);
+function increaseLove(){
 
-updateTime();
-
-
+gameData.player.love +=5;
 
 
-// =================================
-// LOVE SYSTEM
-// =================================
+gameData.player.coins +=10;
 
 
-let love = 70;
+document.getElementById("message").innerHTML =
+"❤️ You hugged Federico! +5 Love";
 
 
-const loveBar =
-document.querySelector(".fill");
-
-
-
-function updateLove(){
-
-loveBar.style.width =
-love + "%";
+update();
 
 }
 
 
 
-updateLove();
 
 
+function feedMochi(){
 
 
-// slowly increase love
+gameData.pet.energy +=10;
 
-setInterval(()=>{
+gameData.pet.happiness +=10;
 
 
-if(love < 100){
+document.getElementById("message").innerHTML =
+"🐱 Mochi is happy!";
 
-love += 0.1;
-
-updateLove();
 
 }
 
 
-},5000);
+
+
+function decorate(){
+
+
+gameData.room.furniture.push("🌸 Flower");
+
+
+document.getElementById("message").innerHTML =
+"🏠 Room decorated!";
+
+
+}
 
 
 
 
 
 
-// =================================
-// MOOD SYSTEM
-// =================================
+
+function clock(){
+
+let now = new Date();
 
 
-const moods = [
+document.getElementById("clock").innerHTML =
+now.toLocaleTimeString([],{
 
-"Happy 😊",
+hour:"2-digit",
 
-"Miss You ❤️",
-
-"Excited ✨",
-
-"Sleepy 😴",
-
-"Love You 💕"
-
-];
-
-
-
-function randomMood(){
-
-
-const cards =
-document.querySelectorAll(".card span");
-
-
-
-cards.forEach(card=>{
-
-
-let random =
-moods[
-Math.floor(
-Math.random()*moods.length
-)
-];
-
-
-card.innerHTML=random;
-
-
+minute:"2-digit"
 
 });
 
@@ -141,79 +89,9 @@ card.innerHTML=random;
 }
 
 
-
-setInterval(
-randomMood,
-10000
-);
+setInterval(clock,1000);
 
 
+update();
 
-
-
-// =================================
-// CHARACTER ANIMATION
-// =================================
-
-
-
-const characters =
-document.querySelectorAll(".character");
-
-
-
-characters.forEach(character=>{
-
-
-character.animate(
-
-[
-
-{
-transform:"translateY(0px)"
-},
-
-{
-transform:"translateY(-8px)"
-},
-
-{
-transform:"translateY(0px)"
-}
-
-],
-
-{
-
-duration:2000,
-
-iterations:Infinity
-
-}
-
-
-);
-
-
-});
-
-
-
-
-
-// =================================
-// START MESSAGE
-// =================================
-
-
-console.log(
-`
-❤️ Welcome to LuvLab ❤️
-
-A Tiny Love Simulator
-
-Version 0.1
-
-Created with love.
-`
-);
+clock();
