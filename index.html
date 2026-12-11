@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 
 <head>
 
-<title>LuvLab</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuvLab - A Tiny Love Simulator</title>
 
 <link rel="stylesheet" href="style.css">
 
@@ -16,44 +16,118 @@
 <body>
 
 
-<div class="phone">
+<!-- SPLASH SCREEN -->
+
+<div class="splash" id="splash">
+
+    <div class="logo-box">
+
+        <div class="logo-heart">
+            ❤️
+        </div>
+
+        <h1>LuvLab</h1>
+
+        <p>
+            A Tiny Love Simulator
+        </p>
 
 
-<header>
+        <button onclick="startGame()">
+            ▶ PRESS START
+        </button>
 
-<h2>❤️ LuvLab</h2>
+    </div>
 
-<div id="clock">
-00:00
 </div>
+
+
+
+
+<!-- GAME -->
+
+<div class="game" id="game">
+
+
+
+<!-- TOP BAR -->
+
+<header class="top-bar">
+
+
+<div class="level-box">
+
+❤️
+
+<div>
+
+LV.12
+
+</div>
+
+</div>
+
+
+
+<div class="location">
+
+📍 Jakarta
+
+<br>
+
+☀️ 28°C
+
+</div>
+
+
+
+<div class="clock">
+
+11:24 PM
+
+</div>
+
+
+
+<div class="battery">
+
+🔋
+
+</div>
+
 
 </header>
 
 
 
-<section class="profile">
 
-<div>
 
-<h3 id="playerName">
-Julia
-</h3>
+<!-- LOVE EXP -->
 
-<p>
-❤️ Love:
-<span id="love">
-70
-</span>%
+<section class="love-panel">
 
-</p>
 
-<p>
-🪙 Coins:
-<span id="coins">
-500
-</span>
+<div class="love-title">
 
-</p>
+Julia ❤️ Federico
+
+</div>
+
+
+<div class="love-progress">
+
+<div 
+class="love-fill"
+id="loveFill">
+
+</div>
+
+</div>
+
+
+<div class="love-number">
+
+Love Level 72%
 
 </div>
 
@@ -64,50 +138,155 @@ Julia
 
 
 
-<section class="room">
 
 
-<h3>
-🏠 Room
-</h3>
+
+<!-- ROOM -->
+
+<section class="room-panel">
 
 
-<div class="scene">
+<div class="room-header">
 
-
-<div class="person">
-
-👩🏻
-
-<br>
-
-Julia
+🏠 Private Home
 
 </div>
 
 
 
+<div class="room">
+
+
+
+<div class="window">
+
+🌙
+<br>
+✨✨
+
+</div>
+
+
+
+
+<div class="wall-decoration">
+
+♡
+♡
+♡
+
+</div>
+
+
+
+
+
+<!-- JULIA -->
+
+<div class="character julia">
+
+
+<div class="avatar-circle">
+
+👩🏻
+
+</div>
+
+
+<div class="name-tag">
+
+Julia ♀
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+<!-- FEDE -->
+
+<div class="character fede">
+
+
+<div class="avatar-circle">
+
+👨🏻
+
+</div>
+
+
+<div class="name-tag">
+
+Federico ♂
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- PET -->
+
 <div class="pet">
+
+
+<div class="pet-avatar">
 
 🐱
 
-<br>
+</div>
+
+
+<div class="name-tag">
 
 Mochi
 
 </div>
 
 
+</div>
 
-<div class="person">
 
-👨🏻
 
-<br>
 
-Fede
+
+
+<!-- FURNITURE -->
+
+
+<div class="sofa">
+
+🛋️
 
 </div>
+
+
+
+<div class="plant">
+
+🪴
+
+</div>
+
+
+
+<div class="tv">
+
+📺
+
+</div>
+
 
 
 
@@ -121,99 +300,374 @@ Fede
 
 
 
-<section class="actions">
-
-
-<button onclick="increaseLove()">
-
-❤️ Hug
-
-</button>
-
-
-<button onclick="feedMochi()">
-
-🍖 Feed Mochi
-
-</button>
 
 
 
-<button onclick="decorate()">
-
-🛋️ Decorate
-
-</button>
+<!-- STATUS CARDS -->
 
 
-</section>
+<section class="cards">
 
 
+<div class="info-card">
 
 
+<div class="card-icon">
 
-<section class="status">
+😊
+
+</div>
 
 
 <h3>
-Status
+
+Julia
+
 </h3>
 
 
-<p id="message">
+<p>
 
-Welcome to LuvLab ❤️
+Happy
 
 </p>
 
 
+<div class="small-bar">
+
+<div class="energy">
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="info-card">
+
+
+<div class="card-icon">
+
+🎧
+
+</div>
+
+
+<h3>
+
+Federico
+
+</h3>
+
+
+<p>
+
+Busy
+
+</p>
+
+
+<div class="small-bar">
+
+<div class="energy">
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="info-card">
+
+
+<div class="card-icon">
+
+🐾
+
+</div>
+
+
+<h3>
+
+Mochi
+
+</h3>
+
+
+<p>
+
+Sleepy
+
+</p>
+
+
+<div class="small-bar">
+
+<div class="energy">
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
 </section>
 
 
 
 
+
+
+
+
+
+<!-- MENU GRID -->
+
+
+<section class="menu-grid">
+
+
+<button>
+
+❤️
+
+<span>
+
+Status
+
+</span>
+
+</button>
+
+
+
+<button>
+
+🐾
+
+<span>
+
+Pet
+
+</span>
+
+</button>
+
+
+
+
+<button>
+
+📅
+
+<span>
+
+Calendar
+
+</span>
+
+</button>
+
+
+
+
+
+<button>
+
+💌
+
+<span>
+
+Mail
+
+</span>
+
+</button>
+
+
+
+
+
+<button>
+
+🏠
+
+<span>
+
+Home
+
+</span>
+
+</button>
+
+
+
+
+<button>
+
+🎒
+
+<span>
+
+Bag
+
+</span>
+
+</button>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+<!-- BOTTOM PANEL -->
+
+
+<section class="bottom-panel">
+
+
+<div>
+
+💌
+
+<br>
+
+1 New Letter
+
+</div>
+
+
+
+<div>
+
+🪙
+
+<br>
+
+125 Coins
+
+</div>
+
+
+
+<div>
+
+⭐
+
+<br>
+
+Lv.12
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<!-- NAV -->
 
 <nav>
 
 
 <button>
-🏠
+
+❤️
+
 <br>
-Home
+
+Love
+
 </button>
 
 
+
 <button>
+
 🐱
+
 <br>
+
 Pet
+
 </button>
+
+
 
 
 <button>
-💌
+
+🏠
+
 <br>
-Mail
+
+Home
+
 </button>
+
 
 
 <button>
-🎒
+
+🛍️
+
 <br>
-Bag
+
+Shop
+
 </button>
+
+
+
+<button>
+
+⚙️
+
+<br>
+
+Setting
+
+</button>
+
 
 
 </nav>
 
 
 
+
+
+
 </div>
 
 
 
-
-<script src="data/gameData.js"></script>
 
 <script src="script.js"></script>
 
