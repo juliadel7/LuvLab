@@ -1,43 +1,44 @@
-// =================================
-// LUVLAB GAME SYSTEM v2
-// =================================
+// =====================================
+// LUVLAB ENGINE FINAL v1
+// =====================================
 
 
-let player = {
+const defaultData = {
 
-love:72,
+    love:72,
 
-coin:250,
+    coins:250,
 
-mochiHappy:80,
+    mochiHappy:80,
 
-days:120
+    inventory:[
+        "🎀 Ribbon",
+        "☕ Coffee",
+        "💌 Letter"
+    ],
+
+    purchased:[]
 
 };
 
 
 
-
-// LOAD SAVE
-
-const saved =
-localStorage.getItem("luvlab");
-
-
-if(saved){
-
-player = JSON.parse(saved);
-
-}
+let gameData =
+JSON.parse(
+localStorage.getItem("luvLabData")
+)
+||
+defaultData;
 
 
 
 
-function saveGame(){
+
+function saveData(){
 
 localStorage.setItem(
-"luvlab",
-JSON.stringify(player)
+"luvLabData",
+JSON.stringify(gameData)
 );
 
 }
@@ -47,23 +48,25 @@ JSON.stringify(player)
 
 
 
+// ============================
+// START
+// ============================
 
-// =================================
-// ENTER WORLD
-// =================================
 
-
-function enterWorld(){
+function openGame(){
 
 
 document
-.getElementById("start-screen")
+.getElementById("startScreen")
 .style.display="none";
 
 
 document
-.getElementById("game-screen")
+.getElementById("app")
 .style.display="block";
+
+
+updateUI();
 
 
 popup(
@@ -71,7 +74,38 @@ popup(
 );
 
 
-saveGame();
+}
+
+
+
+
+
+
+
+
+
+// ============================
+// NAVIGATION
+// ============================
+
+
+function showPage(page){
+
+
+document
+.querySelectorAll(".page")
+.forEach(p=>{
+
+p.classList.remove("active");
+
+});
+
+
+
+document
+.getElementById(page)
+.classList.add("active");
+
 
 }
 
@@ -83,121 +117,36 @@ saveGame();
 
 
 
-// =================================
-// CLOCK
-// =================================
-
-
-function clock(){
-
-
-let now =
-new Date();
-
-
-let h =
-now.getHours();
-
-
-let m =
-now.getMinutes();
-
-
-
-if(m < 10){
-
-m="0"+m;
-
-}
-
-
-
-let date =
-document.querySelector(".date");
-
-
-if(date){
-
-date.innerHTML =
-"🌙 "+h+":"+m;
-
-}
-
-
-}
-
-
-setInterval(clock,1000);
-
-clock();
-
-
-
-
-
-
-
-
-
-// =================================
-// LOVE
-// =================================
-
-
-function updateLove(){
-
-
-let bar =
-document.querySelector(".love-progress");
-
-
-if(bar){
-
-bar.style.width =
-player.love+"%";
-
-}
-
-
-}
-
+// ============================
+// LOVE SYSTEM
+// ============================
 
 
 function addLove(amount){
 
 
-player.love += amount;
+gameData.love += amount;
 
 
-if(player.love>100){
 
-player.love=100;
+if(gameData.love>100){
 
-}
-
-
-updateLove();
-
-saveGame();
-
+gameData.love=100;
 
 }
 
 
 
+saveData();
+
+updateUI();
+
+}
 
 
-
-
-
-
-// =================================
-// BUTTON ACTION
-// =================================
 
 
 function hug(){
-
 
 addLove(5);
 
@@ -212,24 +161,46 @@ popup(
 
 
 
-function feed(){
 
 
-if(player.coin>=10){
 
 
-player.coin-=10;
+// ============================
+// MOCHI
+// ============================
 
 
-player.mochiHappy+=10;
+
+function feedMochi(){
 
 
-saveGame();
+if(gameData.coins>=10){
+
+
+gameData.coins-=10;
+
+
+gameData.mochiHappy+=10;
+
+
+
+if(gameData.mochiHappy>100){
+
+gameData.mochiHappy=100;
+
+}
+
+
+saveData();
+
+
+updateUI();
 
 
 popup(
 "🐱 Mochi is happy!"
 );
+
 
 
 }
@@ -238,7 +209,7 @@ else{
 
 
 popup(
-"Need coins 🪙"
+"Need more coins 🪙"
 );
 
 
@@ -251,21 +222,80 @@ popup(
 
 
 
-function gift(){
+function playMochi(){
 
 
-if(player.coin>=50){
+gameData.mochiHappy+=5;
 
 
-player.coin-=50;
+if(gameData.mochiHappy>100){
+
+gameData.mochiHappy=100;
+
+}
 
 
-addLove(10);
+
+saveData();
+
+
+updateUI();
+
 
 
 popup(
-"🎁 Gift sent +10 Love"
+"🐾 Mochi played!"
 );
+
+
+}
+
+
+
+
+
+
+
+
+
+// ============================
+// SHOP
+// ============================
+
+
+
+function buyItem(item){
+
+
+let price=50;
+
+
+
+if(gameData.coins>=price){
+
+
+gameData.coins-=price;
+
+
+gameData.purchased.push(item);
+
+
+gameData.inventory.push(item);
+
+
+
+saveData();
+
+
+
+updateUI();
+
+
+
+popup(
+"Bought "+item
+);
+
 
 
 }
@@ -278,54 +308,173 @@ popup(
 );
 
 
-}
-
 
 }
 
 
+}
 
 
 
 
 
 
-// =================================
+
+
+// ============================
+// GIFT
+// ============================
+
+
+
+function sendGift(){
+
+
+if(gameData.coins>=30){
+
+
+gameData.coins-=30;
+
+
+addLove(8);
+
+
+
+popup(
+"🎁 Gift sent ❤️"
+);
+
+
+
+}
+
+else{
+
+
+popup(
+"Need more coins"
+);
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+// ============================
+// UI UPDATE
+// ============================
+
+
+function updateUI(){
+
+
+
+let love =
+document.getElementById("loveLevel");
+
+
+let coin =
+document.getElementById("coins");
+
+
+
+let happy =
+document.getElementById("happy");
+
+
+
+let bar =
+document.getElementById("loveBar");
+
+
+
+if(love){
+
+love.innerHTML =
+gameData.love+"%";
+
+}
+
+
+
+if(coin){
+
+coin.innerHTML =
+gameData.coins;
+
+}
+
+
+
+if(happy){
+
+happy.innerHTML =
+gameData.mochiHappy;
+
+}
+
+
+
+if(bar){
+
+bar.style.width =
+gameData.love+"%";
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+// ============================
 // POPUP
-// =================================
+// ============================
 
 
 function popup(text){
 
 
-let box =
+let div =
 document.createElement("div");
 
 
-box.className =
-"popup";
+div.className="popup";
 
 
-box.innerHTML =
-text;
+div.innerHTML=text;
 
 
-
-document.body.appendChild(box);
+document.body.appendChild(div);
 
 
 
 setTimeout(()=>{
 
-
-box.remove();
-
+div.remove();
 
 },2000);
 
 
-}
 
+}
 
 
 
@@ -336,9 +485,9 @@ box.remove();
 // INIT
 
 
-updateLove();
+updateUI();
 
 
 console.log(
-"LuvLab v2 loaded ❤️"
+"LuvLab loaded ❤️"
 );
