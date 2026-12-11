@@ -1,31 +1,402 @@
+*{
+box-sizing:border-box;
+}
+
+
 body{
 
-background:#F8F3FF;
+margin:0;
 
-font-family:Arial, sans-serif;
+height:100vh;
+
+background:#d9c8ff;
+
+font-family:"Courier New", monospace;
 
 display:flex;
-
-flex-direction:column;
 
 justify-content:center;
 
 align-items:center;
 
-height:100vh;
+}
 
-margin:0;
+
+/* PHONE */
+
+.phone{
+
+width:390px;
+
+height:850px;
+
+background:#fff6fc;
+
+border-radius:35px;
+
+overflow:hidden;
+
+box-shadow:
+0 20px 50px rgba(0,0,0,0.15);
+
+position:relative;
+
+border:8px solid #2d2440;
 
 }
 
-h1{
 
-color:#ff5f87;
+
+
+/* TOP */
+
+.top{
+
+height:70px;
+
+background:#ffc7df;
+
+display:flex;
+
+justify-content:space-around;
+
+align-items:center;
+
+font-weight:bold;
+
+font-size:14px;
 
 }
 
-p{
+
+
+
+/* LOVE */
+
+.love{
+
+padding:15px;
+
+text-align:center;
+
+background:#fff0f7;
+
+font-size:14px;
+
+}
+
+
+
+.bar{
+
+margin-top:10px;
+
+height:15px;
+
+background:#e9d9e8;
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+
+
+.fill{
+
+height:100%;
+
+width:70%;
+
+background:
+linear-gradient(
+90deg,
+#ff7096,
+#ffb5cc
+);
+
+border-radius:20px;
+
+}
+
+
+
+
+/* ROOM */
+
+.room{
+
+height:380px;
+
+background:
+
+linear-gradient(
+#b9e8ff 0%,
+#dff6ff 55%,
+#ffd8b8 55%,
+#ffd8b8 100%
+);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+
+
+/* window */
+
+.window{
+
+position:absolute;
+
+top:30px;
+
+left:30px;
+
+background:#fff;
+
+padding:20px;
+
+border-radius:10px;
+
+box-shadow:inset 0 0 0 5px #a9dfff;
+
+}
+
+
+
+
+.cloud{
+
+position:absolute;
+
+top:30px;
+
+right:40px;
+
+font-size:40px;
+
+}
+
+
+
+
+/* characters */
+
+
+.character{
+
+position:absolute;
+
+text-align:center;
+
+font-size:45px;
+
+}
+
+
+
+.character div{
+
+font-size:12px;
+
+background:white;
+
+padding:5px 10px;
+
+border-radius:20px;
+
+}
+
+
+
+
+.julia{
+
+bottom:80px;
+
+left:80px;
+
+}
+
+
+
+.fede{
+
+bottom:80px;
+
+right:80px;
+
+}
+
+
+
+
+.pet{
+
+position:absolute;
+
+bottom:25px;
+
+left:170px;
+
+font-size:45px;
+
+text-align:center;
+
+}
+
+
+
+.pet div{
+
+font-size:12px;
+
+}
+
+
+
+
+.sofa{
+
+position:absolute;
+
+bottom:10px;
+
+right:20px;
+
+font-size:70px;
+
+}
+
+
+
+
+/* CARDS */
+
+.cards{
+
+display:flex;
+
+gap:8px;
+
+padding:15px;
+
+}
+
+
+
+.card{
+
+flex:1;
+
+background:white;
+
+border-radius:20px;
+
+text-align:center;
+
+padding:10px;
+
+font-size:12px;
+
+box-shadow:
+0 5px 15px rgba(0,0,0,.08);
+
+}
+
+
+
+.card p{
+
+margin:5px;
+
+font-weight:bold;
+
+}
+
+
+
+.card span{
+
+color:#888;
+
+}
+
+
+
+
+
+/* MENU */
+
+nav{
+
+position:absolute;
+
+bottom:0;
+
+width:100%;
+
+height:80px;
+
+background:white;
+
+display:flex;
+
+justify-content:space-around;
+
+align-items:center;
+
+border-top:
+
+3px solid #f3d7e6;
+
+}
+
+
+
+nav button{
+
+border:none;
+
+background:none;
+
+font-family:inherit;
+
+font-size:11px;
 
 color:#555;
+
+}
+
+
+
+nav button:first-letter{
+
+font-size:25px;
+
+}
+
+
+
+
+@media(max-width:450px){
+
+
+.phone{
+
+width:100vw;
+
+height:100vh;
+
+border-radius:0;
+
+border:none;
+
+}
+
 
 }
