@@ -1,62 +1,64 @@
 *{
-box-sizing:border-box;
+    box-sizing:border-box;
 }
+
+html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    font-family:"Courier New", monospace;
+    background:
+    linear-gradient(135deg,#d9ccff,#ffd8e8);
+}
+
 
 body{
-
-margin:0;
-min-height:100vh;
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-background:
-linear-gradient(
-135deg,
-#d8c8ff,
-#ffd7e7
-);
-
-font-family:
-"Courier New",
-monospace;
-
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
 
 
+/* =========================
+   APP FRAME
+========================= */
 
-
-
-/* APP FRAME */
 
 .app{
 
-display:none;
+    width:390px;
+    height:850px;
 
-width:390px;
-height:850px;
+    background:#fff8fc;
 
-background:#fff7fc;
+    border:6px solid #382844;
 
-border:6px solid #3c294d;
+    border-radius:35px;
 
-border-radius:35px;
+    overflow:hidden;
 
-overflow:hidden;
+    position:relative;
 
-position:relative;
+    box-shadow:
+    10px 10px 0 #382844;
 
-box-shadow:
-10px 10px 0 #3c294d;
+}
 
+
+
+#app{
+    display:none;
 }
 
 
 
 
 
-/* START */
+/* =========================
+ START SCREEN
+========================= */
+
 
 .screen{
 
@@ -73,8 +75,8 @@ align-items:center;
 background:
 linear-gradient(
 135deg,
-#ffc5dd,
-#d8c8ff
+#ffb9d4,
+#cfc3ff
 );
 
 }
@@ -83,18 +85,18 @@ linear-gradient(
 
 .start-card{
 
-background:#fff8fc;
+background:#fff;
 
-border:5px solid #3c294d;
+border:5px solid #382844;
 
 border-radius:30px;
 
-padding:40px;
+padding:45px 35px;
 
 text-align:center;
 
 box-shadow:
-8px 8px 0 #3c294d;
+8px 8px 0 #382844;
 
 }
 
@@ -102,7 +104,7 @@ box-shadow:
 
 .logo{
 
-font-size:80px;
+font-size:75px;
 
 }
 
@@ -110,9 +112,9 @@ font-size:80px;
 
 .start-card h1{
 
-font-size:48px;
+font-size:45px;
 
-color:#ff6f9f;
+color:#ff6f9d;
 
 margin:10px;
 
@@ -120,29 +122,17 @@ margin:10px;
 
 
 
-button{
-
-font-family:inherit;
-
-cursor:pointer;
-
-}
-
-
-
-
-
 .start-card button{
 
-background:#ff709e;
+background:#ff6f9d;
+
+border:4px solid #382844;
 
 color:white;
 
-border:none;
+padding:15px 45px;
 
-border-radius:25px;
-
-padding:15px 40px;
+border-radius:20px;
 
 font-weight:bold;
 
@@ -152,22 +142,24 @@ font-weight:bold;
 
 
 
-/* HUD */
+/* =========================
+ HUD
+========================= */
 
 
 .hud{
 
 height:75px;
 
-background:#ffc5db;
+background:#ffc9dc;
+
+border-bottom:4px solid #e29abb;
 
 display:flex;
 
 align-items:center;
 
 justify-content:space-around;
-
-border-bottom:4px solid #e39bbb;
 
 }
 
@@ -177,11 +169,11 @@ border-bottom:4px solid #e39bbb;
 
 background:white;
 
-padding:8px;
+border:3px solid #382844;
 
 border-radius:15px;
 
-border:2px solid #3c294d;
+padding:6px 12px;
 
 font-size:12px;
 
@@ -191,26 +183,15 @@ text-align:center;
 
 
 
-.hud-item span{
-
-display:block;
+.title{
 
 font-weight:bold;
-
-}
-
-
-
-.title{
 
 text-align:center;
 
-font-weight:bold;
-
-font-size:13px;
+font-size:14px;
 
 }
-
 
 
 .title small{
@@ -225,9 +206,9 @@ font-size:10px;
 
 
 
-
-
-/* PAGE SYSTEM */
+/* =========================
+ PAGE
+========================= */
 
 
 .page{
@@ -236,9 +217,9 @@ display:none;
 
 height:700px;
 
-overflow:auto;
-
 padding:15px;
+
+overflow:auto;
 
 }
 
@@ -254,31 +235,61 @@ display:block;
 
 
 
-
-/* ROOM */
+/* =========================
+ ROOM
+========================= */
 
 
 .room{
 
-height:390px;
+height:400px;
 
 position:relative;
 
 overflow:hidden;
+
+border:4px solid #382844;
 
 border-radius:25px;
 
 background:
 
 linear-gradient(
-#bce8ff 0%,
-#eaf7ff 55%,
-#d39a68 55%
+#bfe9ff 0%,
+#eaf8ff 55%,
+#c98b5c 55%
 );
 
-border:4px solid #3c294d;
+}
+
+
+
+
+.room:before{
+
+content:"";
+
+position:absolute;
+
+bottom:0;
+
+left:0;
+
+right:0;
+
+height:80px;
+
+background:
+repeating-linear-gradient(
+90deg,
+#c98b5c,
+#c98b5c 25px,
+#dca16c 25px,
+#dca16c 50px
+);
 
 }
+
 
 
 
@@ -291,15 +302,23 @@ top:25px;
 
 left:25px;
 
+width:80px;
+
+height:100px;
+
 background:white;
 
-border:4px solid #84c9ed;
+border:5px solid #83c8ec;
 
 border-radius:15px;
 
-padding:15px;
+text-align:center;
+
+padding-top:20px;
 
 }
+
+
 
 
 
@@ -307,13 +326,13 @@ padding:15px;
 
 position:absolute;
 
-right:30px;
-
 top:40px;
+
+right:40px;
 
 font-size:25px;
 
-color:#ff9bbb;
+color:#ff82ae;
 
 }
 
@@ -321,23 +340,64 @@ color:#ff9bbb;
 
 
 
-/* FLOOR */
+/* =========================
+ FURNITURE
+========================= */
 
-.room:after{
 
-content:"";
+.furniture{
 
 position:absolute;
 
-bottom:0;
+z-index:2;
 
-left:0;
+}
 
-right:0;
 
-height:10px;
 
-background:#9a603c;
+.sofa{
+
+right:15px;
+
+bottom:65px;
+
+font-size:65px;
+
+}
+
+
+
+.plant{
+
+left:15px;
+
+bottom:65px;
+
+font-size:55px;
+
+}
+
+
+
+.lamp{
+
+right:120px;
+
+top:150px;
+
+font-size:35px;
+
+}
+
+
+
+.table{
+
+left:150px;
+
+bottom:85px;
+
+font-size:35px;
 
 }
 
@@ -345,21 +405,23 @@ background:#9a603c;
 
 
 
-
-
-/* CHARACTERS */
+/* =========================
+ CHARACTER
+========================= */
 
 
 .character{
 
 position:absolute;
 
-bottom:60px;
+bottom:80px;
 
 text-align:center;
 
+z-index:5;
+
 animation:
-float 2s infinite;
+floating 2s infinite;
 
 }
 
@@ -383,7 +445,7 @@ right:65px;
 
 .avatar{
 
-font-size:55px;
+font-size:60px;
 
 }
 
@@ -393,7 +455,7 @@ font-size:55px;
 
 background:white;
 
-border:2px solid #3c294d;
+border:3px solid #382844;
 
 border-radius:15px;
 
@@ -401,9 +463,8 @@ padding:4px 10px;
 
 font-size:11px;
 
-margin-top:5px;
-
 }
+
 
 
 
@@ -411,87 +472,25 @@ margin-top:5px;
 
 position:absolute;
 
-bottom:45px;
+bottom:55px;
 
 left:160px;
 
 font-size:50px;
 
-text-align:center;
+z-index:5;
 
 animation:
-float 3s infinite;
+floating 3s infinite;
 
 }
 
 
 
 
-
-
-/* FURNITURE */
-
-
-.furniture{
-
-position:absolute;
-
-}
-
-
-
-.sofa{
-
-right:10px;
-
-bottom:35px;
-
-font-size:65px;
-
-}
-
-
-
-.plant{
-
-left:15px;
-
-bottom:40px;
-
-font-size:50px;
-
-}
-
-
-
-.lamp{
-
-right:110px;
-
-top:130px;
-
-font-size:35px;
-
-}
-
-
-
-.table{
-
-left:160px;
-
-bottom:70px;
-
-font-size:35px;
-
-}
-
-
-
-
-
-
-/* QUICK ACTION */
+/* =========================
+ BUTTONS
+========================= */
 
 
 .quick{
@@ -516,11 +515,21 @@ height:65px;
 
 border-radius:20px;
 
-background:#f6d5e8;
+background:#ffd7e7;
 
-border:3px solid #3c294d;
+border:3px solid #382844;
 
-font-size:15px;
+font-size:14px;
+
+transition:.2s;
+
+}
+
+
+
+button:active{
+
+transform:scale(.9);
 
 }
 
@@ -529,17 +538,18 @@ font-size:15px;
 
 
 
-
-/* PANELS */
+/* =========================
+ PANEL
+========================= */
 
 
 .panel{
 
 background:white;
 
-border-radius:25px;
+border:4px solid #382844;
 
-border:4px solid #3c294d;
+border-radius:25px;
 
 padding:20px;
 
@@ -553,21 +563,14 @@ min-height:500px;
 
 .panel h2{
 
-color:#ff6f9f;
+color:#ff6f9d;
 
 }
 
 
 
 
-.big-heart{
-
-font-size:90px;
-
-}
-
-
-
+.big-heart,
 .big-pet{
 
 font-size:90px;
@@ -577,23 +580,17 @@ font-size:90px;
 
 
 
-
-
-
-/* LOVE BAR */
-
-
 .progress{
 
 height:20px;
 
 background:#eee;
 
+border:3px solid #382844;
+
 border-radius:20px;
 
 overflow:hidden;
-
-border:3px solid #3c294d;
 
 }
 
@@ -605,56 +602,46 @@ height:100%;
 
 width:72%;
 
-background:#ff6f9f;
+background:#ff6f9d;
 
 }
 
 
 
-
-
-/* EVENTS */
 
 
 .event{
 
-background:#ffddea;
+background:#ffd7e7;
 
-padding:15px;
+border:3px solid #382844;
 
 border-radius:15px;
 
-margin:10px;
+padding:15px;
 
-border:2px solid #3c294d;
+margin:12px;
 
 }
 
 
 
-
-
-/* LETTER */
 
 
 .letter{
 
-background:#fff0a8;
+background:#fff1a8;
+
+border:3px solid #382844;
+
+border-radius:20px;
 
 padding:25px;
-
-border-radius:15px;
-
-text-align:left;
 
 }
 
 
 
-
-
-
-/* BAG */
 
 
 .items{
@@ -668,9 +655,12 @@ gap:15px;
 }
 
 
+
 .items div{
 
-background:#ffddeb;
+background:#ffd7e7;
+
+border:3px solid #382844;
 
 padding:20px;
 
@@ -682,23 +672,17 @@ border-radius:20px;
 
 
 
-
-
-
-/* SHOP BUTTONS */
-
-
 .panel button{
 
-margin:8px;
+background:#ffd7e7;
+
+border:3px solid #382844;
+
+border-radius:18px;
 
 padding:15px;
 
-border-radius:20px;
-
-background:#ffd0e2;
-
-border:3px solid #3c294d;
+margin:8px;
 
 }
 
@@ -706,9 +690,9 @@ border:3px solid #3c294d;
 
 
 
-
-
-/* NAV */
+/* =========================
+ NAV
+========================= */
 
 
 .nav{
@@ -751,8 +735,9 @@ font-size:28px;
 
 
 
-
-/* POPUP */
+/* =========================
+ POPUP
+========================= */
 
 
 .popup{
@@ -768,15 +753,18 @@ translate(-50%,-50%);
 
 background:white;
 
-padding:20px 30px;
+border:4px solid #382844;
 
 border-radius:20px;
 
-border:4px solid #3c294d;
+padding:20px;
+
+z-index:100;
 
 font-weight:bold;
 
-z-index:99;
+animation:
+pop .25s;
 
 }
 
@@ -784,8 +772,7 @@ z-index:99;
 
 
 
-
-@keyframes float{
+@keyframes floating{
 
 0%,100%{
 
@@ -793,10 +780,31 @@ transform:translateY(0);
 
 }
 
-
 50%{
 
 transform:translateY(-8px);
+
+}
+
+}
+
+
+
+@keyframes pop{
+
+from{
+
+transform:
+translate(-50%,-50%)
+scale(.5);
+
+}
+
+to{
+
+transform:
+translate(-50%,-50%)
+scale(1);
 
 }
 
