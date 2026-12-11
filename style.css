@@ -1,64 +1,93 @@
 *{
-    box-sizing:border-box;
+box-sizing:border-box;
 }
 
 
 body{
 
-    margin:0;
+margin:0;
 
-    min-height:100vh;
+min-height:100vh;
 
-    background:
-    linear-gradient(
-    135deg,
-    #d8c8ff,
-    #ffd9e8
-    );
+display:flex;
 
-    display:flex;
+justify-content:center;
 
-    justify-content:center;
+align-items:center;
 
-    align-items:center;
+background:
+linear-gradient(
+135deg,
+#d9ccff,
+#ffd6e8
+);
 
-    font-family:
-    "Courier New",
-    monospace;
+font-family:
+"Courier New",
+monospace;
 
 }
-
 
 
 
 
 
 /* =====================
-START SCREEN
+GAME SCREEN
+===================== */
+
+
+#game-screen{
+
+display:none;
+
+width:390px;
+
+height:850px;
+
+background:#fff7fc;
+
+border-radius:35px;
+
+overflow:hidden;
+
+border:6px solid #392b4d;
+
+box-shadow:
+10px 10px 0 #392b4d;
+
+position:relative;
+
+}
+
+
+
+
+/* =====================
+START
 ===================== */
 
 
 #start-screen{
 
-    position:fixed;
+position:fixed;
 
-    inset:0;
+inset:0;
 
-    display:flex;
+display:flex;
 
-    justify-content:center;
+justify-content:center;
 
-    align-items:center;
+align-items:center;
 
-    background:
+background:
+linear-gradient(
+135deg,
+#ffbfd8,
+#cfc4ff
+);
 
-    linear-gradient(
-    135deg,
-    #ffcde1,
-    #d9ccff
-    );
-
-    z-index:10;
+z-index:5;
 
 }
 
@@ -66,21 +95,18 @@ START SCREEN
 
 .start-card{
 
-    width:320px;
+background:#fff7fc;
 
-    padding:40px 25px;
+padding:40px;
 
-    background:#fff8fc;
+border-radius:30px;
 
-    border-radius:30px;
+border:5px solid #392b4d;
 
-    text-align:center;
+text-align:center;
 
-    border:5px solid #49375f;
-
-    box-shadow:
-
-    8px 8px 0 #49375f;
+box-shadow:
+8px 8px 0 #392b4d;
 
 }
 
@@ -88,107 +114,39 @@ START SCREEN
 
 .heart-logo{
 
-    font-size:80px;
+font-size:70px;
 
 }
+
 
 
 .start-card h1{
 
-    margin:10px 0;
+font-size:45px;
 
-    font-size:45px;
+color:#ff6698;
 
-    color:#ff6f9f;
-
-    text-shadow:
-
-    3px 3px #ffd0df;
+margin:10px;
 
 }
-
-
-
-.start-card p{
-
-    color:#756580;
-
-}
-
 
 
 
 .start-card button{
 
-    margin-top:25px;
+background:#ff6f9f;
 
-    width:180px;
+color:white;
 
-    padding:15px;
+border:none;
 
-    border:none;
+padding:15px 40px;
 
-    border-radius:20px;
+border-radius:20px;
 
-    background:#ff7da8;
-
-    color:white;
-
-    font-weight:bold;
-
-    font-size:18px;
-
-    cursor:pointer;
-
-    box-shadow:
-
-    0 5px 0 #cc557d;
+font-weight:bold;
 
 }
-
-
-
-
-
-
-
-
-
-/* =====================
-GAME FRAME
-===================== */
-
-
-#game-screen{
-
-    display:none;
-
-    width:390px;
-
-    height:850px;
-
-    background:#fff5fa;
-
-    border-radius:35px;
-
-    overflow:hidden;
-
-    border:
-
-    6px solid #3d304d;
-
-
-    box-shadow:
-
-    12px 12px 0 #3d304d;
-
-    position:relative;
-
-}
-
-
-
-
 
 
 
@@ -201,143 +159,101 @@ HUD
 
 .hud{
 
-    height:80px;
+height:70px;
 
-    background:#ffc5db;
+background:#ffc6db;
 
-    display:flex;
+display:flex;
 
-    align-items:center;
+align-items:center;
 
-    justify-content:space-around;
+justify-content:space-around;
 
-    border-bottom:
+border-bottom:
 
-    4px solid #e49ab9;
+4px solid #e59bbd;
 
-}
-
-
-
-.hud-box{
-
-    background:#fff7fc;
-
-    border-radius:15px;
-
-    padding:8px;
-
-    text-align:center;
-
-    font-size:12px;
-
-    border:
-
-    2px solid #49375f;
+font-size:12px;
 
 }
 
 
 
-.hud-box span{
+.profile{
 
-    display:block;
+background:white;
 
-    font-weight:bold;
+padding:8px;
 
-}
-
-
-
-.hud-center{
-
-    text-align:center;
-
-    font-size:13px;
-
-    font-weight:bold;
+border-radius:15px;
 
 }
 
 
+.couple-name{
 
-.hud-center small{
+font-weight:bold;
 
-    font-size:10px;
+font-size:14px;
 
 }
-
-
-
-
 
 
 
 
 
 /* =====================
-LOVE BAR
+LOVE
 ===================== */
 
 
-.love-bar-box{
+.love-container{
 
-    padding:12px;
+padding:10px;
 
-    background:#fff0f7;
-
-}
-
-
-
-.love-text{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    font-size:13px;
+background:#fff0f7;
 
 }
 
 
 
-.bar{
+.love-title{
 
-    margin-top:8px;
+display:flex;
 
-    height:14px;
+justify-content:space-between;
 
-    background:#eadbe8;
-
-    border-radius:20px;
-
-    border:2px solid #49375f;
-
-    overflow:hidden;
+font-size:13px;
 
 }
 
 
 
-.bar-fill{
+.love-track{
 
-    width:72%;
+height:14px;
 
-    height:100%;
+background:#eadde8;
 
-    background:
+border-radius:20px;
 
-    linear-gradient(
-    90deg,
-    #ff6f9f,
-    #ffc1d8
-    );
+overflow:hidden;
+
+border:2px solid #392b4d;
 
 }
 
 
 
+.love-progress{
+
+height:100%;
+
+width:72%;
+
+background:#ff719e;
+
+}
 
 
 
@@ -350,74 +266,100 @@ WORLD
 ===================== */
 
 
-.world{
+.home-world{
 
-    height:360px;
+height:390px;
 
-    position:relative;
+position:relative;
 
-    overflow:hidden;
-
-
-    background:
-
-    linear-gradient(
-    #bce7ff 0%,
-    #eaf8ff 55%,
-    #c99362 55%
-    );
-
+overflow:hidden;
 
 }
 
 
 
-.world:after{
+/* WALL */
 
-    content:"";
 
-    position:absolute;
+.wall{
 
-    bottom:0;
+position:absolute;
 
-    left:0;
+top:0;
 
-    right:0;
+left:0;
 
-    height:20px;
+right:0;
 
-    background:#a86d43;
+height:60%;
+
+background:
+
+linear-gradient(
+#bce8ff,
+#eaf8ff
+);
 
 }
 
 
 
 
+
+/* FLOOR */
+
+
+.floor{
+
+position:absolute;
+
+bottom:0;
+
+left:0;
+
+right:0;
+
+height:40%;
+
+background:
+
+repeating-linear-gradient(
+90deg,
+#c98b59,
+#c98b59 20px,
+#d99b67 20px,
+#d99b67 40px
+);
+
+}
+
+
+
+
+/* WINDOW */
 
 
 .window{
 
-    position:absolute;
+position:absolute;
 
-    top:30px;
+top:30px;
 
-    left:25px;
+left:30px;
 
-    width:80px;
+width:80px;
 
-    height:90px;
+height:90px;
 
-    background:#ffffff;
+background:white;
 
-    border:
+border:5px solid #87c8ee;
 
-    5px solid #83c8ee;
+border-radius:15px;
 
-    border-radius:15px;
+text-align:center;
 
-    text-align:center;
-
-    padding-top:20px;
+padding-top:20px;
 
 }
 
@@ -425,143 +367,17 @@ WORLD
 
 
 
-.wall-heart{
+.decoration{
 
-    position:absolute;
+position:absolute;
 
-    top:30px;
+top:35px;
 
-    right:30px;
+right:40px;
 
-    color:#ff91b7;
+font-size:25px;
 
-    font-size:25px;
-
-}
-
-
-
-
-
-
-
-
-
-
-/* =====================
-CHARACTERS
-===================== */
-
-
-.character{
-
-    position:absolute;
-
-    bottom:55px;
-
-    text-align:center;
-
-    animation:
-
-    bounce 2s infinite;
-
-}
-
-
-
-.julia{
-
-    left:65px;
-
-}
-
-
-
-.fede{
-
-    right:65px;
-
-}
-
-
-
-.avatar-circle{
-
-    width:75px;
-
-    height:75px;
-
-    background:#ffe2ef;
-
-    border-radius:50%;
-
-    border:
-
-    4px solid #49375f;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-size:35px;
-
-}
-
-
-
-.body{
-
-    font-size:35px;
-
-}
-
-
-
-.character-name{
-
-    margin-top:5px;
-
-    background:white;
-
-    padding:5px 12px;
-
-    border-radius:15px;
-
-    border:
-
-    2px solid #49375f;
-
-    font-size:11px;
-
-}
-
-
-
-
-
-.mochi{
-
-    position:absolute;
-
-    bottom:35px;
-
-    left:160px;
-
-    text-align:center;
-
-    animation:
-
-    bounce 3s infinite;
-
-}
-
-
-
-.cat{
-
-    font-size:45px;
+color:#ff8db4;
 
 }
 
@@ -576,9 +392,21 @@ FURNITURE
 ===================== */
 
 
-.furniture{
+.rug{
 
-    position:absolute;
+position:absolute;
+
+bottom:50px;
+
+left:110px;
+
+width:170px;
+
+height:70px;
+
+background:#ffd3e3;
+
+border-radius:50%;
 
 }
 
@@ -586,23 +414,27 @@ FURNITURE
 
 .sofa{
 
-    right:15px;
+position:absolute;
 
-    bottom:20px;
+right:20px;
 
-    font-size:60px;
+bottom:65px;
+
+font-size:65px;
 
 }
 
 
 
-.table{
+.coffee-table{
 
-    left:145px;
+position:absolute;
 
-    bottom:35px;
+bottom:75px;
 
-    font-size:35px;
+left:170px;
+
+font-size:35px;
 
 }
 
@@ -610,11 +442,13 @@ FURNITURE
 
 .plant{
 
-    left:15px;
+position:absolute;
 
-    bottom:25px;
+bottom:65px;
 
-    font-size:45px;
+left:20px;
+
+font-size:50px;
 
 }
 
@@ -622,15 +456,120 @@ FURNITURE
 
 .lamp{
 
-    right:120px;
+position:absolute;
 
-    top:90px;
+top:150px;
 
-    font-size:35px;
+right:80px;
+
+font-size:35px;
 
 }
 
 
+
+
+
+
+
+/* =====================
+CHARACTERS
+===================== */
+
+
+.avatar{
+
+position:absolute;
+
+bottom:80px;
+
+text-align:center;
+
+animation:
+float 2s infinite;
+
+}
+
+
+
+.julia{
+
+left:80px;
+
+}
+
+
+
+.fede{
+
+right:80px;
+
+}
+
+
+
+.head{
+
+font-size:45px;
+
+}
+
+
+
+.body{
+
+font-size:40px;
+
+}
+
+
+
+.tag{
+
+background:white;
+
+border:2px solid #392b4d;
+
+border-radius:15px;
+
+padding:4px 12px;
+
+font-size:11px;
+
+}
+
+
+
+.pet{
+
+position:absolute;
+
+bottom:50px;
+
+left:175px;
+
+font-size:45px;
+
+text-align:center;
+
+animation:
+float 3s infinite;
+
+}
+
+
+
+.pet span{
+
+display:block;
+
+background:white;
+
+border-radius:15px;
+
+font-size:11px;
+
+}
 
 
 
@@ -643,65 +582,37 @@ STATUS
 ===================== */
 
 
-.status-panel{
+.status-row{
 
-    display:flex;
+display:flex;
 
-    gap:8px;
+gap:8px;
 
-    padding:10px;
-
-}
-
-
-
-.status-box{
-
-    flex:1;
-
-    background:white;
-
-    border-radius:15px;
-
-    text-align:center;
-
-    padding:8px;
-
-    border:
-
-    2px solid #efd5e5;
-
-    font-size:11px;
+padding:10px;
 
 }
 
 
 
-.status-box div{
+.status-row div{
 
-    font-size:25px;
+flex:1;
 
-}
+background:white;
 
+border-radius:18px;
 
+padding:8px;
 
-.status-box p{
+text-align:center;
 
-    margin:4px;
+font-size:11px;
 
-    font-weight:bold;
+border:
 
-}
-
-
-
-.status-box span{
-
-    color:#888;
+2px solid #efd3e5;
 
 }
-
-
 
 
 
@@ -710,100 +621,45 @@ STATUS
 
 
 /* =====================
-ACTION
+MENU
 ===================== */
 
 
-.quick-actions{
+.game-menu{
 
-    display:flex;
+display:flex;
 
-    justify-content:space-around;
+justify-content:space-around;
 
-    padding:8px;
-
-}
-
-
-
-.quick-actions button{
-
-    width:70px;
-
-    height:60px;
-
-    border:none;
-
-    background:#f6d7ea;
-
-    border-radius:18px;
-
-    border:
-
-    2px solid #49375f;
-
-    font-size:12px;
+padding:8px;
 
 }
 
 
 
+.game-menu button{
 
+width:65px;
 
+height:60px;
 
+background:#f8d9e9;
 
+border:3px solid #392b4d;
 
+border-radius:18px;
 
-/* =====================
-BOTTOM MENU
-===================== */
-
-
-.bottom-menu{
-
-    position:absolute;
-
-    bottom:0;
-
-    left:0;
-
-    right:0;
-
-    height:75px;
-
-    background:white;
-
-    display:flex;
-
-    justify-content:space-around;
-
-    align-items:center;
-
-    border-top:
-
-    4px solid #efd5e5;
+font-size:22px;
 
 }
 
 
 
-.bottom-menu button{
+.game-menu small{
 
-    border:none;
+display:block;
 
-    background:none;
-
-    font-size:22px;
-
-}
-
-
-
-.bottom-menu span{
-
-    display:block;
-
-    font-size:10px;
+font-size:10px;
 
 }
 
@@ -811,10 +667,49 @@ BOTTOM MENU
 
 
 
+nav{
+
+position:absolute;
+
+bottom:0;
+
+left:0;
+
+right:0;
+
+height:70px;
+
+background:white;
+
+display:flex;
+
+justify-content:space-around;
+
+align-items:center;
+
+border-top:
+
+4px solid #f0d4e5;
+
+}
 
 
-@keyframes bounce{
 
+nav button{
+
+border:none;
+
+background:none;
+
+font-size:12px;
+
+}
+
+
+
+
+
+@keyframes float{
 
 0%,100%{
 
@@ -828,30 +723,5 @@ transform:translateY(0);
 transform:translateY(-8px);
 
 }
-
-
-}
-
-
-
-
-
-
-
-@media(max-width:450px){
-
-
-#game-screen{
-
-    width:100vw;
-
-    height:100vh;
-
-    border-radius:0;
-
-    border:none;
-
-}
-
 
 }
