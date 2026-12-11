@@ -16,8 +16,6 @@
 <body>
 
 
-<!-- START SCREEN -->
-
 <div id="start-screen">
 
     <div class="start-card">
@@ -26,19 +24,15 @@
             ❤️
         </div>
 
-        <h1>
-            LuvLab
-        </h1>
+        <h1>LuvLab</h1>
 
         <p>
-            A Tiny Love World
+            Our Tiny Virtual Home
         </p>
-
 
         <button onclick="enterWorld()">
             START
         </button>
-
 
     </div>
 
@@ -48,70 +42,32 @@
 
 
 
-
-<!-- MAIN GAME -->
-
-
 <div id="game-screen">
 
 
 
-<!-- HUD -->
+<!-- HEADER -->
 
 <header class="hud">
 
 
-<div class="hud-box">
+<div class="profile">
 
-❤️
-
-<span>
-
-Lv.12
-
-</span>
+❤️ Lv.12
 
 </div>
 
 
+<div class="couple-name">
 
-<div class="hud-box">
-
-🪙
-
-<span>
-
-250
-
-</span>
+Julia ♡ Federico
 
 </div>
 
 
+<div class="date">
 
-<div class="hud-center">
-
-Julia ❤️ Federico
-
-<br>
-
-<small>
-Private World
-</small>
-
-</div>
-
-
-
-<div class="hud-box">
-
-🌙
-
-<span id="time">
-
-11:24
-
-</span>
+🌙 11:24 PM
 
 </div>
 
@@ -122,36 +78,30 @@ Private World
 
 
 
+<!-- LOVE -->
+
+<div class="love-container">
 
 
-<!-- LOVE BAR -->
-
-<section class="love-bar-box">
-
-
-<div class="love-text">
+<div class="love-title">
 
 Relationship
 
-<strong>
-
+<span>
 72%
-
-</strong>
-
-</div>
-
-
-<div class="bar">
-
-<div class="bar-fill">
-
-</div>
+</span>
 
 </div>
 
 
-</section>
+<div class="love-track">
+
+<div class="love-progress"></div>
+
+</div>
+
+
+</div>
 
 
 
@@ -159,74 +109,111 @@ Relationship
 
 
 
-<!-- WORLD -->
+<!-- ROOM WORLD -->
 
 
-<section class="world">
+<section class="home-world">
 
 
+<!-- BACKGROUND -->
 
-<!-- WINDOW -->
+
+<div class="wall">
+
+</div>
+
 
 <div class="window">
 
-<div class="moon">
-
 🌙
-
-</div>
-
-<div>
-
-✨ ✨
-
-</div>
+<br>
+✨✨
 
 </div>
 
 
+<div class="decoration">
 
-
-
-<!-- DECOR -->
-
-<div class="wall-heart">
-
-♡ ♡ ♡
+♡ ♡
 
 </div>
 
 
 
 
+<!-- FLOOR -->
 
 
-
-<!-- JULIA CHARACTER -->
-
-<div class="character julia">
-
-
-<div class="hair">
+<div class="floor">
 
 </div>
 
 
-<div class="face">
 
-◕‿◕
+
+
+<!-- FURNITURE -->
+
+
+<div class="rug">
+
+</div>
+
+
+<div class="sofa">
+
+🛋️
+
+</div>
+
+
+<div class="coffee-table">
+
+☕
+
+</div>
+
+
+<div class="plant">
+
+🪴
+
+</div>
+
+
+<div class="lamp">
+
+💡
+
+</div>
+
+
+
+
+
+
+
+<!-- JULIA -->
+
+
+<div class="avatar julia">
+
+
+<div class="head">
+
+👩🏻
 
 </div>
 
 
 <div class="body">
 
-🧕🏻
+👗
 
 </div>
 
 
-<div class="character-name">
+<div class="tag">
 
 Julia
 
@@ -242,31 +229,27 @@ Julia
 
 
 
-<!-- FEDE CHARACTER -->
-
-<div class="character fede">
+<!-- FEDERICO -->
 
 
-<div class="hair dark">
-
-</div>
+<div class="avatar fede">
 
 
-<div class="face">
-
-◕‿◕
-
-</div>
-
-
-<div class="body">
+<div class="head">
 
 👨🏻
 
 </div>
 
 
-<div class="character-name">
+<div class="body">
+
+👕
+
+</div>
+
+
+<div class="tag">
 
 Federico
 
@@ -274,6 +257,7 @@ Federico
 
 
 </div>
+
 
 
 
@@ -283,60 +267,28 @@ Federico
 
 <!-- MOCHI -->
 
-<div class="mochi">
+
+<div class="pet">
 
 
-<div class="cat">
+<div>
 
 🐱
 
 </div>
 
 
-<div class="character-name">
+<span>
 
 Mochi
 
-</div>
+</span>
 
 
 </div>
 
 
 
-
-
-
-
-
-<!-- ROOM ITEMS -->
-
-<div class="furniture sofa">
-
-🛋️
-
-</div>
-
-
-<div class="furniture table">
-
-🪵
-
-</div>
-
-
-<div class="furniture plant">
-
-🪴
-
-</div>
-
-
-<div class="furniture lamp">
-
-💡
-
-</div>
 
 
 </section>
@@ -348,94 +300,55 @@ Mochi
 
 
 
-<!-- STATUS PANEL -->
+<!-- STATUS -->
 
 
-<section class="status-panel">
-
-
-<div class="status-box">
+<section class="status-row">
 
 
 <div>
 
 😊
 
-</div>
-
-
-<p>
+<br>
 
 Julia
 
-</p>
-
-
-<span>
+<br>
 
 Happy
 
-</span>
-
-
 </div>
 
-
-
-
-<div class="status-box">
 
 
 <div>
 
 🎧
 
-</div>
-
-
-<p>
+<br>
 
 Federico
 
-</p>
-
-
-<span>
+<br>
 
 Working
 
-</span>
-
-
 </div>
 
-
-
-
-
-<div class="status-box">
 
 
 <div>
 
 🐱
 
-</div>
-
-
-<p>
+<br>
 
 Mochi
 
-</p>
+<br>
 
-
-<span>
-
-Sleepy
-
-</span>
-
+Cute
 
 </div>
 
@@ -448,19 +361,20 @@ Sleepy
 
 
 
-<!-- QUICK ACTION -->
+
+<!-- ACTION MENU -->
 
 
-<section class="quick-actions">
+<section class="game-menu">
 
 
 <button onclick="hug()">
 
 ❤️
 
-<br>
-
-Hug
+<small>
+Love
+</small>
 
 </button>
 
@@ -469,33 +383,45 @@ Hug
 
 🐾
 
-<br>
-
-Feed
-
-</button>
-
-
-<button onclick="gift()">
-
-🎁
-
-<br>
-
-Gift
+<small>
+Pet
+</small>
 
 </button>
 
 
-<button onclick="letter()">
+<button>
+
+📅
+
+<small>
+Date
+</small>
+
+</button>
+
+
+<button>
 
 💌
 
-<br>
-
+<small>
 Mail
+</small>
 
 </button>
+
+
+<button>
+
+🎒
+
+<small>
+Bag
+</small>
+
+</button>
+
 
 
 </section>
@@ -506,74 +432,43 @@ Mail
 
 
 
+<!-- BOTTOM -->
 
-<!-- BOTTOM MENU -->
-
-
-<nav class="bottom-menu">
-
-
-<button>
-
-❤️
-
-<span>
-
-Love
-
-</span>
-
-</button>
-
-
-<button>
-
-🐱
-
-<span>
-
-Pet
-
-</span>
-
-</button>
+<nav>
 
 
 <button>
 
 🏠
 
-<span>
-
 Home
 
-</span>
+</button>
+
+
+<button>
+
+🛍️
+
+Shop
 
 </button>
 
 
 <button>
 
-📅
+👗
 
-<span>
-
-Date
-
-</span>
+Wardrobe
 
 </button>
 
 
 <button>
 
-🎒
+🏆
 
-<span>
-
-Bag
-
-</span>
+Awards
 
 </button>
 
@@ -582,12 +477,7 @@ Bag
 
 
 
-
-
-
-
 </div>
-
 
 
 
