@@ -1,30 +1,269 @@
+*{
+box-sizing:border-box;
+}
+
+
 body{
 
 margin:0;
 
-background:#e8d7ff;
+min-height:100vh;
 
-font-family:Arial;
+background:
+linear-gradient(
+135deg,
+#d8c7ff,
+#ffd9e8
+);
+
+font-family:
+"Courier New",
+monospace;
 
 display:flex;
 
 justify-content:center;
 
+align-items:center;
+
 }
 
 
 
-.phone{
+/* =====================
+PHONE FRAME
+===================== */
 
-margin-top:20px;
+
+.game{
+
+display:none;
+
+}
+
+
+
+.phone,
+.game{
 
 width:390px;
 
 height:850px;
 
-background:#fff7fc;
+background:#fff8fd;
+
+border-radius:35px;
+
+overflow:hidden;
+
+position:relative;
+
+box-shadow:
+0 20px 50px rgba(0,0,0,.18);
+
+border:5px solid #403451;
+
+}
+
+
+
+
+
+/* =====================
+SPLASH
+===================== */
+
+
+.splash{
+
+position:fixed;
+
+inset:0;
+
+background:
+
+linear-gradient(
+135deg,
+#ffc8df,
+#cfc3ff
+);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:99;
+
+}
+
+
+.logo-box{
+
+width:300px;
+
+padding:40px 20px;
+
+background:#fff6fc;
 
 border-radius:30px;
+
+text-align:center;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.15);
+
+}
+
+
+.logo-heart{
+
+font-size:70px;
+
+}
+
+
+
+.logo-box h1{
+
+font-size:45px;
+
+margin:10px;
+
+color:#ef5d91;
+
+text-shadow:
+2px 2px #ffc1d7;
+
+}
+
+
+
+.logo-box p{
+
+color:#776b88;
+
+}
+
+
+
+.logo-box button{
+
+margin-top:30px;
+
+padding:15px 35px;
+
+border:none;
+
+border-radius:25px;
+
+background:#ef6d9c;
+
+color:white;
+
+font-weight:bold;
+
+font-size:16px;
+
+}
+
+
+
+
+
+
+
+/* =====================
+TOP BAR
+===================== */
+
+
+.top-bar{
+
+height:90px;
+
+background:#ffc5db;
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-around;
+
+font-size:13px;
+
+border-bottom:3px solid #e6a8c2;
+
+}
+
+
+
+.level-box{
+
+text-align:center;
+
+font-size:22px;
+
+font-weight:bold;
+
+}
+
+
+.location{
+
+text-align:center;
+
+}
+
+
+.clock{
+
+font-weight:bold;
+
+}
+
+
+
+
+
+
+/* =====================
+LOVE
+===================== */
+
+
+.love-panel{
+
+padding:15px;
+
+background:#fff1f8;
+
+text-align:center;
+
+}
+
+
+
+.love-title{
+
+font-size:18px;
+
+font-weight:bold;
+
+}
+
+
+
+.love-progress{
+
+height:18px;
+
+background:#eaddea;
+
+border-radius:20px;
+
+margin-top:10px;
 
 overflow:hidden;
 
@@ -32,23 +271,58 @@ overflow:hidden;
 
 
 
-header{
+.love-fill{
 
-background:#ffb7d1;
+width:72%;
 
-padding:20px;
+height:100%;
 
-text-align:center;
+background:
+
+linear-gradient(
+90deg,
+#ff6f9d,
+#ffc0d8
+);
 
 }
 
 
 
-.profile{
 
-padding:15px;
+.love-number{
 
-background:#fff0f6;
+font-size:12px;
+
+margin-top:5px;
+
+}
+
+
+
+
+
+/* =====================
+ROOM
+===================== */
+
+
+.room-panel{
+
+padding:10px;
+
+}
+
+
+.room-header{
+
+background:#f3dcff;
+
+padding:10px;
+
+border-radius:15px 15px 0 0;
+
+font-weight:bold;
 
 }
 
@@ -56,28 +330,155 @@ background:#fff0f6;
 
 .room{
 
-padding:15px;
+height:300px;
+
+position:relative;
+
+overflow:hidden;
+
+border-radius:0 0 20px 20px;
+
+
+background:
+
+linear-gradient(
+#bde6ff 0%,
+#e7f7ff 55%,
+#d7a879 55%
+);
+
 
 }
 
 
 
-.scene{
+.window{
 
-height:300px;
+position:absolute;
 
-background:
+top:25px;
 
-linear-gradient(
-#bce7ff,
-#ffe0b2
-);
+left:25px;
+
+background:white;
+
+padding:15px;
+
+border-radius:15px;
+
+}
+
+
+.wall-decoration{
+
+position:absolute;
+
+top:15px;
+
+right:30px;
+
+color:#ff99bd;
+
+}
+
+
+
+
+/* CHARACTER */
+
+
+.character{
+
+position:absolute;
+
+bottom:55px;
+
+text-align:center;
+
+animation:
+
+float 2s infinite;
+
+}
+
+
+
+.julia{
+
+left:55px;
+
+}
+
+
+
+.fede{
+
+right:55px;
+
+}
+
+
+
+.avatar-circle{
+
+width:75px;
+
+height:75px;
+
+border-radius:50%;
+
+background:#fff;
 
 display:flex;
 
-justify-content:space-around;
-
 align-items:center;
+
+justify-content:center;
+
+font-size:45px;
+
+border:4px solid #f2b7cf;
+
+}
+
+
+
+.name-tag{
+
+margin-top:5px;
+
+background:white;
+
+padding:5px 12px;
+
+border-radius:20px;
+
+font-size:12px;
+
+}
+
+
+
+
+.pet{
+
+position:absolute;
+
+bottom:20px;
+
+left:165px;
+
+text-align:center;
+
+animation:
+
+float 3s infinite;
+
+}
+
+
+
+.pet-avatar{
 
 font-size:50px;
 
@@ -85,59 +486,203 @@ font-size:50px;
 
 
 
-.person,
-.pet{
 
-text-align:center;
+/* furniture */
 
-font-size:40px;
+
+.sofa{
+
+position:absolute;
+
+right:20px;
+
+bottom:20px;
+
+font-size:55px;
+
+}
+
+
+.plant{
+
+position:absolute;
+
+left:15px;
+
+bottom:20px;
+
+font-size:45px;
+
+}
+
+
+.tv{
+
+position:absolute;
+
+right:150px;
+
+bottom:60px;
+
+font-size:35px;
 
 }
 
 
 
-.person br,
-.pet br{
-
-}
 
 
+/* =====================
+CARDS
+===================== */
 
-.actions{
 
-padding:15px;
+.cards{
 
 display:flex;
 
-gap:10px;
+gap:8px;
 
-flex-wrap:wrap;
+padding:10px;
 
 }
 
 
 
-button{
+.info-card{
 
-padding:12px;
+flex:1;
 
-border:none;
+background:white;
 
 border-radius:20px;
 
+padding:10px;
+
+text-align:center;
+
+box-shadow:
+0 5px 15px rgba(0,0,0,.08);
+
+font-size:11px;
+
+}
+
+
+
+.card-icon{
+
+font-size:25px;
+
+}
+
+
+
+.info-card h3{
+
+margin:5px;
+
+}
+
+
+
+.small-bar{
+
+height:8px;
+
+background:#eee;
+
+border-radius:20px;
+
+}
+
+
+
+.energy{
+
+height:100%;
+
+width:70%;
+
 background:#ff8fb3;
 
-color:white;
+border-radius:20px;
 
 }
 
 
 
-.status{
 
-padding:20px;
+
+
+/* =====================
+MENU
+===================== */
+
+
+.menu-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(3,1fr);
+
+gap:10px;
+
+padding:10px;
 
 }
+
+
+
+.menu-grid button{
+
+height:70px;
+
+border:none;
+
+border-radius:18px;
+
+background:#f6d8eb;
+
+font-size:22px;
+
+}
+
+
+
+.menu-grid span{
+
+display:block;
+
+font-size:11px;
+
+}
+
+
+
+
+/* =====================
+BOTTOM
+===================== */
+
+
+.bottom-panel{
+
+display:flex;
+
+justify-content:space-around;
+
+background:#fff0f8;
+
+padding:10px;
+
+text-align:center;
+
+font-size:12px;
+
+}
+
 
 
 
@@ -147,16 +692,61 @@ position:absolute;
 
 bottom:0;
 
-width:390px;
+width:100%;
 
-height:70px;
+height:75px;
 
 background:white;
+
+border-top:3px solid #f3d6e7;
 
 display:flex;
 
 justify-content:space-around;
 
 align-items:center;
+
+}
+
+
+
+nav button{
+
+border:none;
+
+background:none;
+
+font-size:12px;
+
+}
+
+
+
+nav button:first-line{
+
+font-size:22px;
+
+}
+
+
+
+
+
+@keyframes float{
+
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+
+50%{
+
+transform:translateY(-8px);
+
+}
+
 
 }
